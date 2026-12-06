@@ -29,7 +29,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  FXCSS_VERSION: 0.26.0
+  FXCSS_VERSION: 0.27.0
   # What the preview captures and shows. Edit these here, or set them with
   # `fxcss init --variants ... --views ... --min-changed-percent ... --force`.
   #
