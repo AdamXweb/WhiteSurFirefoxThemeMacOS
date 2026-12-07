@@ -57,8 +57,8 @@
 @import "custom/theme-github-dark.css";
 @import "custom/theme-monokai-pro.css";
 
-/* After every palette: it re-derives two inactive-window colours the palettes
- * all set too faint, so it has to come later than they do. */
+/* After every palette: it derives the unfocused window's colours from the
+ * palette's focused ones, so it has to come later than they do. */
 @import "parts/inactive-window.css";
 /* Increase contrast. Last, so it can override the palette that was just
  * loaded: automatic under the OS setting, and unconditional when install.sh -i

@@ -25,6 +25,10 @@
 	--whitesur-private-urlbar-background: color-mix(in srgb, var(--gnome-urlbar-background) 75%, var(--gnome-private-urlbar-background));
 	--whitesur-private-inactive-headerbar-background: color-mix(in srgb, var(--gnome-inactive-headerbar-background) 75%, var(--gnome-private-urlbar-background));
 	--whitesur-private-inactive-toolbar-background: color-mix(in srgb, var(--gnome-inactive-toolbar-background) 75%, var(--gnome-private-urlbar-background));
+	--whitesur-private-inactive-tabstoolbar-background: color-mix(in srgb, var(--whitesur-inactive-tabstoolbar-background) 75%, var(--gnome-private-urlbar-background));
+	--whitesur-private-inactive-findbar-background: color-mix(in srgb, var(--whitesur-inactive-findbar-background) 75%, var(--gnome-private-urlbar-background));
+	--whitesur-private-inactive-urlbar-background: color-mix(in srgb, var(--whitesur-inactive-urlbar-background) 75%, var(--gnome-private-urlbar-background));
+	--whitesur-private-inactive-tab-background: color-mix(in srgb, var(--whitesur-inactive-tab-background) 75%, var(--gnome-private-urlbar-background));
 	--whitesur-private-tab-background: color-mix(in srgb, var(--gnome-tabbar-tab-background) 75%, var(--gnome-private-urlbar-background));
 	--whitesur-private-tab-hover-background: color-mix(in srgb, var(--gnome-tabbar-tab-hover-background) 75%, var(--gnome-private-urlbar-background));
 	--whitesur-private-tab-active-hover-background: color-mix(in srgb, var(--gnome-tabbar-tab-active-hover-background) 75%, var(--gnome-private-urlbar-background));
@@ -51,12 +55,20 @@
 	background: var(--whitesur-private-findbar-background) !important;
 }
 
+/* An unfocused window: every surface a step lighter than it is focused
+ * (parts/inactive-window.css derives the colours these are mixed from). */
 :root[privatebrowsingmode="temporary"] #nav-bar:-moz-window-inactive,
 :root[privatebrowsingmode="temporary"] #PersonalToolbar:-moz-window-inactive,
-:root[privatebrowsingmode="temporary"] #toolbar-menubar:-moz-window-inactive,
-:root[privatebrowsingmode="temporary"] #TabsToolbar:-moz-window-inactive,
-:root[privatebrowsingmode="temporary"] findbar:-moz-window-inactive {
+:root[privatebrowsingmode="temporary"] #toolbar-menubar:-moz-window-inactive {
 	background: var(--whitesur-private-inactive-toolbar-background) !important;
+}
+
+:root[privatebrowsingmode="temporary"] #TabsToolbar:-moz-window-inactive {
+	background: var(--whitesur-private-inactive-tabstoolbar-background) !important;
+}
+
+:root[privatebrowsingmode="temporary"] findbar:-moz-window-inactive {
+	background: var(--whitesur-private-inactive-findbar-background) !important;
 }
 
 /* Headerbar CSD colors (mirrors parts/headerbar.css) */
@@ -91,6 +103,15 @@
 	background-color: var(--whitesur-private-inactive-tab-active-background) !important;
 }
 
+:root[privatebrowsingmode="temporary"] .tab-background:not([selected]):-moz-window-inactive {
+	background-color: var(--whitesur-private-inactive-tab-background) !important;
+}
+
+:root[privatebrowsingmode="temporary"] #TabsToolbar .toolbarbutton-1:not(:hover):-moz-window-inactive {
+	background: var(--whitesur-private-inactive-tab-background) !important;
+	background-color: var(--whitesur-private-inactive-tab-background) !important;
+}
+
 :root[privatebrowsingmode="temporary"] #TabsToolbar .tabbrowser-tab:hover>.tab-stack>.tab-background:not([selected]) {
 	background-color: var(--whitesur-private-tab-active-hover-background) !important;
 }
@@ -109,4 +130,10 @@
 :root[privatebrowsingmode="temporary"] #urlbar:not([breakout-extend]) .urlbar-input-container,
 :root[privatebrowsingmode="temporary"] .findbar-textbox {
 	background: var(--whitesur-private-urlbar-background) !important;
+}
+
+:root[privatebrowsingmode="temporary"] #nav-bar #searchbar:-moz-window-inactive,
+:root[privatebrowsingmode="temporary"] #urlbar:not([breakout-extend]) .urlbar-input-container:-moz-window-inactive,
+:root[privatebrowsingmode="temporary"] .findbar-textbox:-moz-window-inactive {
+	background: var(--whitesur-private-inactive-urlbar-background) !important;
 }
