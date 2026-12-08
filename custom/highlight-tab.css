@@ -77,3 +77,10 @@
 	color: var(--gnome-tabbar-tab-active-color) !important;
 	font-weight: 600 !important;
 }
+
+/* An unfocused window keeps the weight and the marker but not the full
+ * strength: its selected title takes the unfocused colour, as it does without
+ * this sheet (parts/inactive-window.css). */
+.tabbrowser-tab[selected] .tab-label:-moz-window-inactive {
+	color: var(--gnome-inactive-tabbar-tab-active-color) !important;
+}

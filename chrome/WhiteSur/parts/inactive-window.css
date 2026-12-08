@@ -4,24 +4,163 @@
  * these with !important, so an override earlier in theme.css would lose to
  * whichever palette loaded after it; later-and-important is what wins.
  *
- * Only the tab titles are touched. Measured across all 22 palettes on Firefox
- * 153, the unfocused tab title averaged 3.2:1 and fell below 3:1 in ten of
- * them -- 1.78:1 in Catppuccin Latte, 1.84:1 in the base light theme. The
- * toolbar text is deliberately left alone: it is dimmed by opacity: 0.7 in
- * parts/toolbox.css rather than by a colour, which measures a median 6.2:1 and
- * only dips below 3:1 in Solarized Light. Dimming an unfocused window is the
- * point; making its tab titles unreadable is not.
+ * Two rules this file keeps.
  *
- * 60% of the palette's ink is the first strength at which no palette falls
- * under 3:1 (median 5.6, min 3.3), and it is well clear of the ~11:1 the same
- * text has when focused, so the window still reads as inactive. It is also
- * exactly what parts/contrast-rules.css already used for these two, so -i and
- * the default path now agree; contrast mode still wins where it asks for more,
- * since it is imported later still. */
+ * An unfocused window is the focused one, a step lighter. Every surface in
+ * the toolbars -- header bar, bookmarks bar, tab strip, tabs, the address
+ * field, the find bar -- takes its own focused colour raised by the same
+ * amount, so the window reads as set back without its parts changing places.
+ *
+ * Each part is dimmed once, by a value the theme chose. The tokens below give
+ * the tab titles their unfocused colour and parts/toolbox.css dims everything
+ * else in the toolbars with opacity: 0.7. Firefox has dimming of its own for
+ * the same window, and where both applied they multiplied. */
 
 @namespace xul "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
 
 :root {
+	/* Tab titles. Measured across all 22 palettes on Firefox 153, the
+	 * unfocused tab title averaged 3.2:1 and fell below 3:1 in ten of them --
+	 * 1.78:1 in Catppuccin Latte, 1.84:1 in the base light theme. Dimming an
+	 * unfocused window is the point; making its tab titles unreadable is not.
+	 *
+	 * At 60% of the palette's ink no palette's selected title falls under 3:1
+	 * on the lighter surfaces below (median 4.7, min 3.4), and it is well clear
+	 * of the ~11:1 that title has when focused, so the window still reads as
+	 * inactive.
+	 * It is also exactly what parts/contrast-rules.css already used for these
+	 * two, so -i and the default path now agree; contrast mode still wins
+	 * where it asks for more, since it is imported later still. */
 	--gnome-inactive-tabbar-tab-color: color-mix(in srgb, var(--whitesur-ink) 60%, transparent) !important;
 	--gnome-inactive-tabbar-tab-active-color: color-mix(in srgb, var(--whitesur-ink) 60%, transparent) !important;
+
+	/* How much lighter, as OKLCH lightness (0 to 1). */
+	--whitesur-unfocused-lift: 0.05;
+
+	/* Before Firefox 128 there is no way to derive "this colour, lighter", so
+	 * these keep what the theme did until now: the bars and the tab strip all
+	 * take the palette's one unfocused colour, the selected tab sits 62% of
+	 * the way from an unselected tab to its focused self (the step the base
+	 * theme takes), and the address field does not change. */
+	--whitesur-inactive-tabstoolbar-background: var(--gnome-inactive-toolbar-background);
+	--whitesur-inactive-findbar-background: var(--gnome-inactive-toolbar-background);
+	--whitesur-inactive-sidebar-background: var(--gnome-sidebar-background);
+	--whitesur-inactive-tab-background: var(--gnome-tabbar-tab-background);
+	--whitesur-inactive-urlbar-background: var(--gnome-urlbar-background);
+	--gnome-inactive-tabbar-tab-active-background: color-mix(in srgb, var(--gnome-tabbar-tab-active-background) 62%, var(--gnome-tabbar-tab-background)) !important;
+}
+
+/* The unfocused surfaces, each from its focused colour.
+ *
+ * The palettes do set unfocused colours, but one for the whole window: the
+ * header bar went a little darker and the tab strip took the header bar's
+ * colour, so an unfocused window lost the line between the two and, on a
+ * dark palette, was darker than the focused one where the eye expects it to
+ * fade. Deriving them here also means a palette cannot get them wrong.
+ *
+ * Lightness is raised in OKLCH because a step there looks the same size on
+ * a dark surface and a light one; mixing toward white moves a dark palette a
+ * long way and a light one hardly at all. A surface that is already nearly
+ * white has no room for the whole step, so it goes half of the way that is
+ * left: the base light theme's white header bar stays white while its grey
+ * tab strip (#e5e5e5) rises to meet it. Hue and chroma are kept, so the
+ * surface is still the palette's colour. */
+@supports (color: oklch(from red l c h)) {
+	:root {
+		--gnome-inactive-toolbar-background: oklch(from var(--gnome-toolbar-background) min(l + var(--whitesur-unfocused-lift), l / 2 + 0.5) c h) !important;
+		--gnome-inactive-headerbar-background: oklch(from var(--gnome-headerbar-background) min(l + var(--whitesur-unfocused-lift), l / 2 + 0.5) c h) !important;
+		--gnome-inactive-tabbar-tab-active-background: oklch(from var(--gnome-tabbar-tab-active-background) min(l + var(--whitesur-unfocused-lift), l / 2 + 0.5) c h) !important;
+		--whitesur-inactive-tabstoolbar-background: oklch(from var(--gnome-tabstoolbar-background) min(l + var(--whitesur-unfocused-lift), l / 2 + 0.5) c h);
+		--whitesur-inactive-findbar-background: oklch(from var(--gnome-findbar-background) min(l + var(--whitesur-unfocused-lift), l / 2 + 0.5) c h);
+		--whitesur-inactive-sidebar-background: oklch(from var(--gnome-sidebar-background) min(l + var(--whitesur-unfocused-lift), l / 2 + 0.5) c h);
+		--whitesur-inactive-tab-background: oklch(from var(--gnome-tabbar-tab-background) min(l + var(--whitesur-unfocused-lift), l / 2 + 0.5) c h);
+		--whitesur-inactive-urlbar-background: oklch(from var(--gnome-urlbar-background) min(l + var(--whitesur-unfocused-lift), l / 2 + 0.5) c h);
+	}
+}
+
+/* Where those go. The header bar, bookmarks bar, menu bar and selected tab
+ * already read the --gnome-inactive-* tokens (parts/toolbox.css,
+ * parts/headerbar.css, parts/tabsbar.css); the rest had no unfocused colour
+ * of their own. parts/private-window.css mirrors these for private windows. */
+#TabsToolbar:-moz-window-inactive {
+	background: var(--whitesur-inactive-tabstoolbar-background) !important;
+}
+
+findbar:-moz-window-inactive {
+	background: var(--whitesur-inactive-findbar-background) !important;
+}
+
+.tab-background:not([selected]):-moz-window-inactive {
+	background-color: var(--whitesur-inactive-tab-background) !important;
+}
+
+/* The buttons in the tab strip are filled like tabs (parts/tabsbar.css). */
+#TabsToolbar .toolbarbutton-1:not(:hover):-moz-window-inactive {
+	background: var(--whitesur-inactive-tab-background) !important;
+	background-color: var(--whitesur-inactive-tab-background) !important;
+}
+
+/* Not while the address bar is open: it then draws its own popover
+ * (parts/headerbar.css). */
+#nav-bar #searchbar:-moz-window-inactive,
+#urlbar:not([breakout-extend]) .urlbar-input-container:-moz-window-inactive,
+.findbar-textbox:-moz-window-inactive {
+	background: var(--whitesur-inactive-urlbar-background) !important;
+}
+
+/* Vertical tabs: the strip is the sidebar and its rows are clear, so the
+ * strip and the selected row are the two surfaces there are
+ * (parts/vertical-tabs.css, whose selectors these have to out-rank). */
+sidebar-main:-moz-window-inactive {
+	background: var(--whitesur-inactive-sidebar-background) !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tab-background[selected]:-moz-window-inactive {
+	background-color: var(--gnome-inactive-tabbar-tab-active-background) !important;
+}
+
+/* Firefox fades the title bar of an unfocused window as a whole:
+ *   :root[customtitlebar] .browser-titlebar:-moz-window-inactive
+ *     { opacity: var(--inactive-titlebar-opacity) }
+ * in browser-shared.css -- 0.6 on macOS and Linux, 0.75 on Windows. The class
+ * is on the tab strip and the menu bar, and on the navigation bar instead
+ * when the tabs are vertical.
+ *
+ * In Firefox itself that bar is the top of the window and sits on the toolbox
+ * colour, so the fade only softens it. Here the toolbox is transparent and
+ * the tab strip is below the header bar, so what showed through was the
+ * window's own backdrop -- the system's colour, never the palette's. A dark
+ * palette on a light desktop got a pale grey tab strip under a dark header
+ * bar. The property rather than the token, so it holds whatever Firefox
+ * calls the token next; the two ids are for builds from before the class. */
+.browser-titlebar:-moz-window-inactive,
+#TabsToolbar:-moz-window-inactive,
+#toolbar-menubar:-moz-window-inactive {
+	opacity: 1 !important;
+}
+
+/* Tab titles get the colours above and no second dimming from the theme.
+ * parts/toolbox.css takes every label in the toolbox to 0.7, tab titles
+ * included, which left 42% of the ink where 60% was asked for.
+ *
+ * Firefox's own 0.7 on unselected titles (.tab-label-container, macOS only)
+ * is left alone: it is there in a focused window too, so it is what keeps the
+ * selected title the stronger one, not part of losing focus. Those titles
+ * measure a median 3.2:1 on macOS and 2.2:1 at worst (Solarized Light),
+ * above what the same title measures focused in every palette. */
+#navigator-toolbox:-moz-window-inactive .tab-label {
+	opacity: 1 !important;
+}
+
+/* Toolbar buttons and bookmarks. macOS Firefox halves them in an unfocused
+ * window (.toolbarbutton-1 and .bookmark-item, opacity 0.5, in the platform's
+ * browser.css), and parts/toolbox.css then takes the icon and the label
+ * inside each to 0.7 -- 35% in all, a median 2.6:1 where the 0.7 alone
+ * measures 5.3:1 and only dips below 3:1 in Solarized Light.
+ *
+ * Disabled buttons are left to Firefox, so Back and Forward still read as
+ * unavailable beside the buttons that work. */
+#navigator-toolbox .toolbarbutton-1:not([disabled]):-moz-window-inactive,
+#navigator-toolbox .bookmark-item:not([disabled]):-moz-window-inactive {
+	opacity: 1 !important;
 }
