@@ -86,8 +86,23 @@ toolbarspring {
 	width: 100% !important;
 }
 
-/* ...and the colours Firefox paints the results from, which the rule above
- * cannot reach. The row highlight, the separator and the chip inside the bar
+/* Firefox 158 paints the dropdown on a separate popover layer. */
+#urlbar .urlbarView-background {
+	background-color: var(--gnome-popover-background) !important;
+}
+
+/* Keep result links legible over the palette's popover background. */
+#urlbar .urlbarView {
+	--link-color: color-mix(in srgb, var(--theme-primary-color) 55%, var(--whitesur-ink)) !important;
+}
+
+/* Group headings need the palette's ink when the dropdown uses a custom colour. */
+#urlbar .urlbarView-row[label]::before {
+	color: var(--whitesur-ink) !important;
+	opacity: 0.75 !important;
+}
+
+/* The row highlight, the separator and the chip inside the bar
  * all come from --urlbarview-* / --urlbar-box-* on :root, every one of them a
  * light-dark() pair. The palettes in custom/ are unconditional, so on a light
  * desktop a dark palette got the light branch: a #e0e0e6 row and a white
