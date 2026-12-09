@@ -86,9 +86,15 @@ toolbarspring {
 	width: 100% !important;
 }
 
-/* Firefox 158 paints the dropdown on a separate popover layer. */
+/* Firefox 158 paints the dropdown on a separate popover layer.
+ *
+ * Every palette's popover colour is 95% opaque. That suits a panel, but the
+ * dropdown lies over the window: the tab labels showed through it, and it was
+ * one shade over the toolbars and another over the page. So it takes the same
+ * colour at full opacity. This element exists from Firefox 157, long after
+ * relative colours arrived in 128, so no fallback is needed. */
 #urlbar .urlbarView-background {
-	background-color: var(--gnome-popover-background) !important;
+	background-color: rgb(from var(--gnome-popover-background) r g b / 1) !important;
 }
 
 /* Keep result links legible over the palette's popover background. */
