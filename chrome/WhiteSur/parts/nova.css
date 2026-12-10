@@ -90,6 +90,12 @@
 		--color-accent-primary-hover: var(--theme-primary-color-hover) !important;
 		--color-accent-primary-active: var(--theme-primary-color-hover) !important;
 		--color-accent-primary-selected: var(--theme-primary-color) !important;
+		/* Primary button text in chrome documents (Customize "Done", sidebar
+		 * promos): Firefox's dark mode sets dark ink expecting a pale accent,
+		 * which renders black text on WhiteSur's dark blue. */
+		--button-text-color-primary: var(--theme-alt-color) !important;
+		--button-text-color-primary-hover: var(--theme-alt-color) !important;
+		--button-text-color-primary-active: var(--theme-alt-color) !important;
 		/* Nova greys a disabled primary button towards violet (#75669f)
 		 * rather than fading the accent. */
 		--button-background-color-primary-disabled: var(--button-background-color-primary) !important;
