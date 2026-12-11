@@ -89,14 +89,16 @@ Follow the prompts
 Download or clone the repo, open PowerShell in the repo folder, and run:
 
 ```powershell
-.\install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-All options below are available as readable PowerShell switches (or their short aliases), e.g.:
+Use the readable PowerShell switch names shown in parentheses below, e.g.:
 
 ```powershell
-.\install.ps1 -Theme github-dark -RoundedTabs -FaviconOverflow -WindowsNativeButtons
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Theme github-dark -RoundedTabs -FaviconOverflow -WindowsNativeButtons
 ```
+
+> **Note:** PowerShell parameters are case-insensitive, so `-N`, `-R`, `-F`, and `-T` have **no single-letter PowerShell aliases** (`-R` runs `-Remove`, `-N` runs `-NoIdentity`, `-F` runs `-ProfilePath`, and `-T` runs `-Theme`). Always use the full switch names in PowerShell.
 
 Pass `-Remove` to uninstall, `-ProfilePath <path>` to target a custom profiles directory, or `-Yes` to skip the confirmation prompt.
 

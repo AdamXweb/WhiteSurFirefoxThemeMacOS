@@ -23,7 +23,19 @@
 }
 
 #TabsToolbar .toolbarbutton-1 {
-	height: 30px !important;
+	height: 24px !important;
+	min-height: 24px !important;
+	margin-block: 3px !important;
+	margin-inline: 2px !important;
+	border-radius: 6px !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	background-color: transparent !important;
+}
+
+#TabsToolbar .toolbarbutton-1:hover {
+	background: var(--gnome-tabbar-tab-hover-background) !important;
+	background-color: var(--gnome-tabbar-tab-hover-background) !important;
 }
 
 /* Inset rounded tab capsules */
@@ -32,6 +44,12 @@
 	margin-block: 3px !important;
 	margin-inline: 1px !important;
 	min-height: 24px !important;
+}
+
+/* Clear parts/tabsbar.css's flat top/bottom inset hairlines on unselected tabs
+ * at rest without outranking :where() selected or custom/highlight-tab.css. */
+:where(#tabbrowser-tabs[orient="horizontal"]) .tab-background:not([selected]) {
+	box-shadow: none !important;
 }
 
 /* Drop the flat edge-to-edge vertical divider between unselected tabs: the
@@ -45,7 +63,6 @@
  * (.tabbrowser-tab[selected] > .tab-stack > .tab-background) and -R + -a
  * compose cleanly. */
 :where(#tabbrowser-tabs[orient="horizontal"]) .tab-background[selected] {
-	margin-inline: 1px !important;
 	box-shadow:
 		0 1px 2px rgba(0, 0, 0, 0.12),
 		0 0 0 1px color-mix(in srgb, var(--gnome-toolbar-border-color) 70%, transparent) !important;

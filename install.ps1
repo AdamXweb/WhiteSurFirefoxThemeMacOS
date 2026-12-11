@@ -57,23 +57,36 @@ function Write-Warn    ([string]$Msg) { Write-Host "[warning] $Msg" -ForegroundC
 function Write-Err     ([string]$Msg) { Write-Host "[error]   $Msg" -ForegroundColor Red }
 
 function Get-TargetProfiles {
-    if (-not (Test-Path -LiteralPath $ProfilePath -PathType Container)) {
-        Write-Err "Firefox profiles directory not found: $ProfilePath"
-        exit 1
+    $searchRoots = @()
+    if (Test-Path -LiteralPath $ProfilePath -PathType Container) {
+        $searchRoots += $ProfilePath
+    } else {
+        # Also detect Microsoft Store Firefox profiles when default %APPDATA% path is absent.
+        $storeProfiles = @(Get-ChildItem -Path (Join-Path $env:LOCALAPPDATA 'Packages') -Directory -Filter 'Mozilla.Firefox_*' -ErrorAction SilentlyContinue | ForEach-Object {
+            Join-Path $_.FullName 'LocalCache\Roaming\Mozilla\Firefox\Profiles'
+        } | Where-Object { Test-Path -LiteralPath $_ -PathType Container })
+        if ($storeProfiles.Count -gt 0) {
+            $searchRoots += $storeProfiles
+        } else {
+            Write-Err "Firefox profiles directory not found: $ProfilePath"
+            exit 1
+        }
     }
 
-    # Match the same release + ESR profile set as lib-core.sh (*default-@(release|esr)).
-    # Also accept passing a direct single profile folder containing prefs.js.
-    if (Test-Path -LiteralPath (Join-Path $ProfilePath 'prefs.js') -PathType Leaf) {
-        return @(Get-Item -LiteralPath $ProfilePath)
+    $matched = @()
+    foreach ($root in $searchRoots) {
+        # Accept passing a direct single profile folder containing prefs.js.
+        if (Test-Path -LiteralPath (Join-Path $root 'prefs.js') -PathType Leaf) {
+            $matched += Get-Item -LiteralPath $root
+            continue
+        }
+        $matched += @(Get-ChildItem -LiteralPath $root -Directory | Where-Object {
+            $_.Name -match 'default-(release|esr)$'
+        })
     }
-
-    $matched = @(Get-ChildItem -LiteralPath $ProfilePath -Directory | Where-Object {
-        $_.Name -match 'default-(release|esr)$'
-    })
 
     if ($matched.Count -eq 0) {
-        Write-Err "No Firefox profile matching '*default-(release|esr)' in $ProfilePath"
+        Write-Err "No Firefox profile matching '*default-(release|esr)' in $($searchRoots -join ', ')"
         exit 1
     }
     return $matched
@@ -81,20 +94,55 @@ function Get-TargetProfiles {
 
 function Stop-FirefoxIfRunning {
     $procs = @(Get-Process -Name 'firefox' -ErrorAction SilentlyContinue)
-    if ($procs.Count -gt 0) {
-        Write-Info 'Closing running Firefox processes...'
-        $procs | Stop-Process -Force -ErrorAction SilentlyContinue
-        Start-Sleep -Milliseconds 500
+    if ($procs.Count -eq 0) { return }
+
+    Write-Info 'Closing running Firefox processes...'
+    foreach ($p in $procs) {
+        try { [void]$p.CloseMainWindow() } catch { }
     }
+    try { Wait-Process -Id ($procs | ForEach-Object Id) -Timeout 5 -ErrorAction SilentlyContinue } catch { }
+
+    $remaining = @(Get-Process -Name 'firefox' -ErrorAction SilentlyContinue)
+    if ($remaining.Count -gt 0) {
+        $remaining | Stop-Process -Force -ErrorAction SilentlyContinue
+        try { Wait-Process -Id ($remaining | ForEach-Object Id) -Timeout 5 -ErrorAction SilentlyContinue } catch { }
+    }
+
+    $stillRunning = @(Get-Process -Name 'firefox' -ErrorAction SilentlyContinue)
+    if ($stillRunning.Count -gt 0) {
+        Write-Err 'Firefox is still running and could not be closed. Please close Firefox manually and re-run install.ps1.'
+        exit 1
+    }
+}
+
+function Test-IsThemeUserChrome ([string]$Path) {
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { return $false }
+    $raw = Get-Content -LiteralPath $Path -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
+    return ($null -ne $raw -and $raw -match '(WhiteSur|Monterey)/theme\.css')
 }
 
 function Remove-ThemeFromProfile ([System.IO.DirectoryInfo]$ProfileDir) {
     $chromeDir = Join-Path $ProfileDir.FullName 'chrome'
     if (-not (Test-Path -LiteralPath $chromeDir -PathType Container)) { return }
 
+    $hasThemeDir = (Test-Path -LiteralPath (Join-Path $chromeDir 'WhiteSur')) -or
+                   (Test-Path -LiteralPath (Join-Path $chromeDir 'Monterey'))
+    $ucPath = Join-Path $chromeDir 'userChrome.css'
+    $ownedByTheme = $hasThemeDir -or (Test-IsThemeUserChrome $ucPath)
+
+    if (-not $ownedByTheme) {
+        Write-Warn "Skipping removal in '$chromeDir': existing chrome/ does not appear to be WhiteSur."
+        return
+    }
+
     foreach ($rel in $ThemeOwnedPaths) {
         $target = Join-Path $chromeDir $rel
-        if (Test-Path -LiteralPath $target) {
+        if (-not (Test-Path -LiteralPath $target)) { continue }
+        $item = Get-Item -LiteralPath $target -Force
+        # Guard against PowerShell 5.1 Remove-Item -Recurse following junctions.
+        if ($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) {
+            [System.IO.Directory]::Delete($target, $false)
+        } else {
             Remove-Item -LiteralPath $target -Recurse -Force
         }
     }
@@ -132,6 +180,13 @@ function Set-FirefoxPrefs ([System.IO.DirectoryInfo]$ProfileDir) {
         @{ Key = 'browser.uidensity'; Val = '0' }
     )
 
+    if (Test-Path -LiteralPath $prefsPath -PathType Leaf) {
+        $backupPath = "$prefsPath.whitesur.bak"
+        if (-not (Test-Path -LiteralPath $backupPath -PathType Leaf)) {
+            Copy-Item -LiteralPath $prefsPath -Destination $backupPath -Force
+        }
+    }
+
     $lines = if (Test-Path -LiteralPath $prefsPath -PathType Leaf) {
         @(Get-Content -LiteralPath $prefsPath -Encoding UTF8)
     } else {
@@ -144,7 +199,9 @@ function Set-FirefoxPrefs ([System.IO.DirectoryInfo]$ProfileDir) {
         $lines += ('user_pref("{0}", {1});' -f $pref.Key, $pref.Val)
     }
 
-    Set-Content -LiteralPath $prefsPath -Value $lines -Encoding UTF8
+    # Write UTF-8 without BOM (PowerShell 5.1 Set-Content -Encoding UTF8 adds a BOM).
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllLines($prefsPath, [string[]]$lines, $utf8NoBom)
 }
 
 # Validate colour theme before touching anything
@@ -192,6 +249,19 @@ Write-Info ("Installing WhiteSur Firefox theme to: {0}" -f (($profiles | ForEach
 foreach ($prof in $profiles) {
     $chromeDir = Join-Path $prof.FullName 'chrome'
     New-Item -ItemType Directory -Path $chromeDir -Force | Out-Null
+
+    # Back up unrelated userChrome.css / userContent.css before first install.
+    foreach ($entry in @('userChrome.css', 'userContent.css')) {
+        $existing = Join-Path $chromeDir $entry
+        if ((Test-Path -LiteralPath $existing -PathType Leaf) -and -not (Test-IsThemeUserChrome (Join-Path $chromeDir 'userChrome.css'))) {
+            $bak = "$existing.whitesur.bak"
+            if (-not (Test-Path -LiteralPath $bak -PathType Leaf)) {
+                Copy-Item -LiteralPath $existing -Destination $bak -Force
+                Write-Warn "Backed up existing $entry to $bak"
+            }
+        }
+    }
+
     Get-ChildItem -LiteralPath (Join-Path $RepoDir 'chrome') -Force | ForEach-Object {
         Copy-Item -LiteralPath $_.FullName -Destination $chromeDir -Recurse -Force
     }
@@ -210,7 +280,8 @@ foreach ($prof in $profiles) {
         if (Test-Path -LiteralPath $uc -PathType Leaf) {
             $content = Get-Content -LiteralPath $uc -Raw -Encoding UTF8
             $content = $content -replace 'WhiteSur/theme\.css', 'Monterey/theme.css'
-            Set-Content -LiteralPath $uc -Value $content -Encoding UTF8
+            $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+            [System.IO.File]::WriteAllText($uc, $content, $utf8NoBom)
         }
     }
 

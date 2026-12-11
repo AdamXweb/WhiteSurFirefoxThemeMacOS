@@ -53,11 +53,14 @@
 	--gnome-headerbar-button-hover-background: color-mix(in srgb, var(--whitesur-ink) 22%, transparent) !important;
 	--gnome-headerbar-button-active-background: color-mix(in srgb, var(--whitesur-ink) 32%, transparent) !important;
 
-	/* Menus and panels stop being translucent. Every palette sets these to
-	 * 0.95 alpha, which lets whatever is behind the window bleed through the
-	 * text; --gnome-toolbar-background is the same surface, fully opaque. */
+	/* Menus, panels, and optional translucent chrome (-T) stop being
+	 * translucent. Every palette sets menus to 0.95 alpha, which lets
+	 * whatever is behind the window bleed through the text;
+	 * --gnome-toolbar-background is the same surface, fully opaque. */
 	--gnome-menu-background: var(--gnome-toolbar-background) !important;
 	--gnome-popover-background: var(--gnome-toolbar-background) !important;
+	--whitesur-translucent-alpha: 100% !important; /* fxcss-keep */
+	--whitesur-translucent-active-alpha: 100% !important; /* fxcss-keep */
 
 	/* The active tab's indicator, and the focus ring the palettes switch off.
 	 * A keyboard user with contrast turned up is exactly who needs it. */
