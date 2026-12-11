@@ -42,8 +42,8 @@ body:
    id: environment
    attributes:
       label: Install Options
-      description: What options did you use with the install?
-      placeholder: -c, -l, -r or none
+      description: What optional stylesheets (`--with`) or layout (WhiteSur / Monterey) did you install?
+      placeholder: e.g. compact-tabs,tabs-swapclose or none
    validations:
       required: true
  - type: input

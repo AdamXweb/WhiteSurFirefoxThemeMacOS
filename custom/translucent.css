@@ -1,5 +1,5 @@
 /* Translucent / macOS vibrancy effect (#31).
- * install.sh -T / install.ps1 -Translucent
+ * Install with: fxcss install AdamXweb/WhiteSurFirefoxThemeMacOS --with translucent
  *
  * Gives the header bar, bookmarks bar, tab strip, sidebar, and find bar a
  * frosted Safari-style translucent appearance derived from the active palette
@@ -7,8 +7,8 @@
  *
  * Everything is gated on (prefers-reduced-transparency: no-preference) and
  * reads --whitesur-translucent-alpha so OS Reduce Transparency, OS Increase
- * Contrast (prefers-contrast: more), and install.sh -i all cleanly return
- * every surface to 100% opaque.
+ * Contrast (prefers-contrast: more), and --with increase-contrast all cleanly
+ * return every surface to 100% opaque.
  *
  * Note: on macOS Firefox 162, behind-window wallpaper blur requires enabling
  * widget.macos.titlebar-blend-mode.behind-window in about:config (it defaults

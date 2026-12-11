@@ -1,5 +1,6 @@
 /* Show only favicons on unselected tabs when the horizontal tab strip
- * overflows, like Safari (#136).  install.sh -F / install.ps1 -FaviconOverflow
+ * overflows, like Safari (#136).
+ * Install with: fxcss install AdamXweb/WhiteSurFirefoxThemeMacOS --with favicon-only-overflow
  *
  * When enough tabs are open horizontally that Firefox switches to
  * closebuttons="activetab" (hiding close buttons on background tabs because

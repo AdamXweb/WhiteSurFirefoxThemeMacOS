@@ -100,63 +100,36 @@ To put everything back the way it was:
 fxcss uninstall
 ```
 
-### With the install script (macOS & Linux)
+### Optional stylesheets (`--with`)
 
-Download the [latest release](https://github.com/AdamXweb/WhiteSurFirefoxThemeMacOS/releases/), or clone the repo above.\
-A script has been added to streamline the installation process.\
-Open terminal in the directory of the repo, and run `bash install.sh`\
-Follow the prompts
+Pass any combination of optional stylesheets to `fxcss install`, `fxcss upgrade`, or `fxcss try` via `--with`:
 
-### With PowerShell (Windows)
-
-Download or clone the repo, open PowerShell in the repo folder, and run:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1
+```bash
+fxcss install AdamXweb/WhiteSurFirefoxThemeMacOS --with compact-tabs,tabs-swapclose
 ```
 
-Use the readable PowerShell switch names shown in parentheses below, e.g.:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -Theme github-dark -RoundedTabs -FaviconOverflow -WindowsNativeButtons
-```
-
-> **Note:** PowerShell parameters are case-insensitive, so `-N`, `-R`, `-F`, and `-T` have **no single-letter PowerShell aliases** (`-R` runs `-Remove`, `-N` runs `-NoIdentity`, `-F` runs `-ProfilePath`, and `-T` runs `-Theme`). Always use the full switch names in PowerShell.
-
-Pass `-Remove` to uninstall, `-ProfilePath <path>` to target a custom profiles directory, or `-Yes` to skip the confirmation prompt.
-
-### Installation flags
-
-The script supports the following flags
-- `-c` Left hand side tab close button (`-TabSwap`)
-- `-w` Right hand side window buttons in Min/Max/Close order (`-WindowSwap`)
-- `-N` Keep native Windows minimize/maximize/close buttons instead of macOS traffic lights (`-WindowsNativeButtons`)
-- `-p` Makes tabs height compact like current Safari (`-CompactTabs`)
-- `-R` Rounded, slimmer Safari-15-style tabs (`-RoundedTabs`)
-- `-F` Show only favicons on unselected tabs when the tab bar overflows, like Safari (`-FaviconOverflow`)
-- `-T` Translucent / macOS vibrancy effect on toolbars, tabs, sidebar and popups (`-Translucent`)
-- `-f` To specify the default firefox folder (it will try to find the profile folder to place the theme within) (`-ProfilePath`)
-- `-l` Default location of most Linux installations
-- The script installs to ESR profiles (`*.default-esr`) as well as release ones
-- `-u` Remove the animation on URL bar to be clickable throughout (`-StandardUrlbar`)
-- `-n` Removes the identity colour from tabs (`-NoIdentity`)
-- `-v` Re-enables the tabview button (`-EnableTabView`)
-- `-e` Hides the extension button (`-HideExtension`)
-- `-s` Single tab view (Tabs hidden when only one tab) (`-SingleTabHidden`)
-- `-t <name>` Colour theme (see Colour themes below) (`-Theme <name>`)
-- `-i` Increase contrast (see Colour themes below) (`-IncreaseContrast`)
-- `-a` Highlight the selected tab (see Colour themes below) (`-HighlightTab`)
-- `-m` Install the Monterey variant (one-line compact layout, tabs beside the URL bar) (`-Monterey`). Composes with `-t`, `-i`, and `-a`; WhiteSur-specific layout flags (`-c`, `-w`, `-N`, `-p`, `-R`, `-F`, `-T`, `-u`, `-n`, `-v`, `-e`, `-s`) apply to WhiteSur only
-- `-r` Remove the theme (`-Remove`)
-
-e.g. To install with script, with the tab close button left hand side: `bash install.sh -c` 
+- `tabs-swapclose` — Left-hand side tab close button
+- `windows-swapclose` — Right-hand side window buttons in Min/Max/Close order (keeping macOS traffic-light icons)
+- `windows-native-buttons` — Keep native Windows minimize/maximize/close buttons instead of macOS traffic lights (Windows only)
+- `compact-tabs` — Makes tabs height compact like current Safari
+- `rounded-tabs` — Rounded, slimmer Safari-15-style tabs
+- `favicon-only-overflow` — Show only favicons on unselected tabs when the tab bar overflows, like Safari
+- `translucent` — Translucent / macOS vibrancy effect on toolbars, tabs, sidebar, and find bar
+- `standard-urlbar` — Remove the animation on URL bar to be clickable throughout
+- `noidentity` — Removes the identity colour from tabs
+- `enabletabview` — Re-enables the tabview button
+- `hideextension` — Hides the extension button
+- `singletabhidden` — Single tab view (tabs hidden when only one tab is open)
+- `theme-<name>` — Colour theme (see [Colour themes](#colour-themes) below)
+- `increase-contrast` — Increase contrast (see [Increase contrast](#increase-contrast) below)
+- `highlight-tab` — Highlight the selected tab (see [Highlight the selected tab](#highlight-the-selected-tab) below)
 
 #### What each option looks like
 
 Rendered by CI with [fxcss](https://github.com/AdamXweb/fxcss) from the current theme; they refresh automatically when the theme changes. Each one is cropped to the part of the window the option changes.
 
 <details>
-<summary><code>-c</code> Left-hand tab close button</summary>
+<summary><code>tabs-swapclose</code> Left-hand tab close button</summary>
 
 <img src="https://raw.githubusercontent.com/AdamXweb/WhiteSurFirefoxThemeMacOS/previews/tabs-swapclose-diff.png" alt="Before and after: Tabs with the close button on the left" width="830">
 
@@ -164,15 +137,15 @@ Rendered by CI with [fxcss](https://github.com/AdamXweb/fxcss) from the current 
 
 </details>
 <details>
-<summary><code>-w</code> Left-hand window buttons</summary>
+<summary><code>windows-swapclose</code> Right-hand window buttons</summary>
 
-<img src="https://raw.githubusercontent.com/AdamXweb/WhiteSurFirefoxThemeMacOS/previews/windows-swapclose-diff.png" alt="Before and after: Window controls on the left" width="830">
+<img src="https://raw.githubusercontent.com/AdamXweb/WhiteSurFirefoxThemeMacOS/previews/windows-swapclose-diff.png" alt="Before and after: Window controls on the right" width="830">
 
 <sub><a href="https://raw.githubusercontent.com/AdamXweb/WhiteSurFirefoxThemeMacOS/previews/variant-windows-swapclose.png">whole window</a></sub>
 
 </details>
 <details>
-<summary><code>-p</code> Compact Safari-style tabs</summary>
+<summary><code>compact-tabs</code> Compact Safari-style tabs</summary>
 
 <img src="https://raw.githubusercontent.com/AdamXweb/WhiteSurFirefoxThemeMacOS/previews/compact-tabs-diff.png" alt="Before and after: Compact tab height" width="830">
 
@@ -180,7 +153,7 @@ Rendered by CI with [fxcss](https://github.com/AdamXweb/fxcss) from the current 
 
 </details>
 <details>
-<summary><code>-u</code> Standard URL bar</summary>
+<summary><code>standard-urlbar</code> Standard URL bar</summary>
 
 <img src="https://raw.githubusercontent.com/AdamXweb/WhiteSurFirefoxThemeMacOS/previews/variant-standard-urlbar.png" alt="URL bar without the click animation" width="830">
 
@@ -188,7 +161,7 @@ Rendered by CI with [fxcss](https://github.com/AdamXweb/fxcss) from the current 
 
 </details>
 <details>
-<summary><code>-n</code> No identity colour on tabs</summary>
+<summary><code>noidentity</code> No identity colour on tabs</summary>
 
 <img src="https://raw.githubusercontent.com/AdamXweb/WhiteSurFirefoxThemeMacOS/previews/variant-noidentity.png" alt="Tabs without identity colour" width="830">
 
@@ -196,7 +169,7 @@ Rendered by CI with [fxcss](https://github.com/AdamXweb/fxcss) from the current 
 
 </details>
 <details>
-<summary><code>-v</code> Tab view button re-enabled</summary>
+<summary><code>enabletabview</code> Tab view button re-enabled</summary>
 
 <img src="https://raw.githubusercontent.com/AdamXweb/WhiteSurFirefoxThemeMacOS/previews/enabletabview-diff.png" alt="Before and after: Tab view button visible" width="830">
 
@@ -204,7 +177,7 @@ Rendered by CI with [fxcss](https://github.com/AdamXweb/fxcss) from the current 
 
 </details>
 <details>
-<summary><code>-e</code> Extension button hidden</summary>
+<summary><code>hideextension</code> Extension button hidden</summary>
 
 <img src="https://raw.githubusercontent.com/AdamXweb/WhiteSurFirefoxThemeMacOS/previews/hideextension-diff.png" alt="Before and after: Toolbar without the extension button" width="830">
 
@@ -212,7 +185,7 @@ Rendered by CI with [fxcss](https://github.com/AdamXweb/fxcss) from the current 
 
 </details>
 <details>
-<summary><code>-s</code> Single tab hidden</summary>
+<summary><code>singletabhidden</code> Single tab hidden</summary>
 
 Hides a single unpinned horizontal tab while keeping window controls and the new-tab button available. Pinned tabs, tab groups and vertical tabs stay visible. To remove the remaining toolbar row, use **Customize Toolbar** to move the new-tab button into the address toolbar, as shown under [Optimal experience](#optimal-experience).
 
@@ -224,7 +197,11 @@ Hides a single unpinned horizontal tab while keeping window controls and the new
 
 ### Colour themes
 
-The Safari layout, with another palette on top. Install with `-t <name>`, e.g. `bash install.sh -t dracula`
+The Safari layout, with another palette on top. Install with `--with theme-<name>`, e.g.:
+
+```bash
+fxcss install AdamXweb/WhiteSurFirefoxThemeMacOS --with theme-dracula
+```
 
 Available themes: `dracula`, `catppuccin-latte`, `catppuccin-frappe`, `catppuccin-macchiato`, `catppuccin-mocha`, `nord`, `gruvbox-dark`, `gruvbox-light`, `solarized-dark`, `solarized-light`, `tokyonight`, `material-ocean`, `material-palenight`, `one-dark`, `rose-pine`, `everforest-dark`, `ayu-mirage`, `night-owl`, `github-dark`, `monokai-pro`
 
@@ -232,7 +209,7 @@ A palette covers the window chrome, the panels (app menu, extensions, downloads,
 
 To change colour theme after installing, see [Changing your options later](#changing-your-options-later).
 
-**One palette at a time.** Every colour theme redefines the same set of variables, so installing two means whichever loads last silently replaces the other — the result looks like neither. `install.sh -t` takes a single name, and fxcss 0.16 or newer refuses two of them outright, naming the pair:
+**One palette at a time.** Every colour theme redefines the same set of variables, so installing two means whichever loads last silently replaces the other — the result looks like neither. `fxcss` 0.16 or newer refuses two of them outright, naming the pair:
 
 ```console
 $ fxcss install AdamXweb/WhiteSurFirefoxThemeMacOS --with theme-nord,theme-dracula
@@ -250,24 +227,24 @@ DevTools follows the palette only when its own theme agrees with Firefox's appea
 #### Increase contrast
 
 ```bash
-bash install.sh -t nord -i
+fxcss install AdamXweb/WhiteSurFirefoxThemeMacOS --with theme-nord,increase-contrast
 ```
 
-`-i` pushes text to full strength, makes borders and separators visible, turns off the dimming on the idle address bar, and brings back the focus ring the palettes hide. It works with any palette, and on the base theme with no `-t` at all.
+`increase-contrast` pushes text to full strength, makes borders and separators visible, turns off the dimming on the idle address bar, and brings back the focus ring the palettes hide. It works with any palette, and on the base theme on its own.
 
-You do not need the flag if you already ask for more contrast at the OS level — macOS System Settings > Accessibility > Display > Increase contrast, or its Windows and GNOME equivalents. The theme responds to that on its own; `-i` is for turning it on regardless.
+You do not need the option if you already ask for more contrast at the OS level — macOS System Settings > Accessibility > Display > Increase contrast, or its Windows and GNOME equivalents. The theme responds to that on its own; `increase-contrast` is for turning it on regardless.
 
 #### Highlight the selected tab
 
 ```bash
-bash install.sh -t night-owl -a
+fxcss install AdamXweb/WhiteSurFirefoxThemeMacOS --with theme-night-owl,highlight-tab
 ```
 
 WhiteSur follows Safari, where the selected tab differs from its neighbours by a slight change of shade. That reads well in the palette it was designed for and faintly in most others — across the 22 palettes the selected tab sits a median 1.14:1 from the tab bar, and in Night Owl, Material Ocean and Rose Pine it is 1.04, which is no visible difference at all.
 
-`-a` marks the selected tab with a bar in the palette's accent colour along its bottom edge — its inline edge with vertical tabs — and a faint outline in the same colour. The tab's own background is left exactly as the palette sets it, so no palette is made worse: the marker carries the signal on its own, because a background alone cannot. A dark palette wants the selected tab lighter, a light palette wants it lighter still against a light bar, and no single mix moves both the right way. Container tabs keep their identity line, which runs along the top edge.
+`highlight-tab` marks the selected tab with a bar in the palette's accent colour along its bottom edge — its inline edge with vertical tabs — and a faint outline in the same colour. The tab's own background is left exactly as the palette sets it, so no palette is made worse: the marker carries the signal on its own, because a background alone cannot. A dark palette wants the selected tab lighter, a light palette wants it lighter still against a light bar, and no single mix moves both the right way. Container tabs keep their identity line, which runs along the top edge.
 
-It works with any palette, with `-i`, and with vertical tabs.
+It works with any palette, with `increase-contrast`, and with vertical tabs.
 
 #### Previews
 
@@ -378,70 +355,82 @@ fxcss try AdamXweb/WhiteSurFirefoxThemeMacOS --with theme-dracula --dark
 
 Manual install: copy `custom/theme-<name>.css` into `chrome/WhiteSur/custom` within your profile, like any other override. One colour theme at a time.
 
+### Monterey variant (one-line layout)
+
+A compact one-line layout placing the URL bar and tabs on the same toolbar row (ported from [vinceliuice/WhiteSur-firefox-theme](https://github.com/vinceliuice/WhiteSur-firefox-theme)):
+
+![Monterey light](githubpreview/monterey-light.png?raw=true)
+![Monterey dark](githubpreview/monterey-dark.png?raw=true)
+
+Install Monterey directly with `fxcss`:
+
+```bash
+fxcss install AdamXweb/WhiteSurFirefoxThemeMacOS --entry chrome/Monterey/theme.css --prefs configuration/user.js
+```
+
+To combine Monterey with a colour theme, `highlight-tab`, or `increase-contrast`, install normally with `--with` (e.g. `fxcss install AdamXweb/WhiteSurFirefoxThemeMacOS --with theme-dracula,highlight-tab`) and change `WhiteSur/theme.css` to `Monterey/theme.css` in your profile's `chrome/userChrome.css`.
+
 ### Vertical tabs
 
-Firefox's vertical tabs (Settings → Browser layout, Firefox 133+) are styled.
-The strip uses the sidebar colours, rows have rounded highlights like Safari,
-and container tabs mark the edge of the row instead of the top. Colour themes
-apply there too. Turn vertical tabs on in Firefox and the theme follows.
+Firefox's vertical tabs (Settings → Browser layout, Firefox 133+) are styled in
+both collapsed icon-rail and expanded sidebar modes like Safari. The strip uses
+the sidebar colours, rows have rounded highlights and pinned tiles, and
+container tabs mark the edge of the row instead of the top. Colour themes and
+`highlight-tab` apply there too. Turn vertical tabs on in Firefox and the theme
+follows.
 
 #### Optimal experience:
 Make sure to right click and Customize Toolbar. From here, drag the new tab button up to the toolbar out of the tab section.
 
-Install with the following modifications for Safari-like experience
-` bash ./install.sh -c -n -s -e -p`
+Install with the following options for a Safari-like experience:
+
+```bash
+fxcss install AdamXweb/WhiteSurFirefoxThemeMacOS --with tabs-swapclose,noidentity,singletabhidden,hideextension,compact-tabs
+```
 
 This will give you a look like this:
 ![Compact tabs below the address bar, tab close button on the left, no identity colour, extension button hidden, and the new tab button moved up into the toolbar](githubpreview/optimal-experience.png?raw=true)
 
-### Manual installation (MacOS & Windows)
+### Manual installation (macOS, Windows & Linux)
 
-Copy `chrome` and `configuration` folders into your Firefox Profile Directory
+Download `WhiteSurFirefoxThemeMacOS-master.zip` from the [latest release](https://github.com/AdamXweb/WhiteSurFirefoxThemeMacOS/releases/), extract it, and copy the `chrome` and `configuration` folders into your Firefox Profile Directory.
 
 To find your Firefox Profile Directory you can:
 
 1. Go to `about:support` in Firefox.
 2. Application Basics > Profile Directory > Open Directory.
-3. Copy folders mentioned above into the profile folder. (usually has `-release` at the end).
-4. If you are using Firefox 69+:
+3. Copy the `chrome` and `configuration` folders into the profile folder (usually ends in `-release` or `-esr`).
+4. Enable custom stylesheets in Firefox:
 	1. Go to `about:config` in Firefox.
 	2. Search for `toolkit.legacyUserProfileCustomizations.stylesheets` and set it to `true`.
 5. Restart Firefox.
 6. Done!
 
 #### Manual theme overrides:
-To manually add a custom override, copy the `*.css` from the `custom` folder of whichever option you are after. Place it in the `chrome/WhiteSur/custom` folder within the profile directory you opened above.
-
-That's it, the theme should load your overriden settings
+To manually add a custom override, copy the `*.css` from the `custom` folder of whichever option you are after into `chrome/WhiteSur/custom` within the profile directory you opened above.
 
 #### Swap navbar close buttons on Windows:
-`windows-swapclose.css` moves the window buttons to the right hand side of the title bar and re-orders them into the Windows sequence (minimise, maximise, close) instead of the MacOS one.
-This changes their **position and order only**. The buttons keep the theme's MacOS-style WhiteSur icons — the sheet contains no icon rules, and restoring Firefox's native Windows control glyphs is deliberately out of scope, since the MacOS look is the point of the theme.
-Follow the directions above for the manual theme override to activate.
-Can be installed with the `-w` command on the install script
+`windows-swapclose` moves the window buttons to the right hand side of the title bar and re-orders them into the Windows sequence (minimise, maximise, close) while keeping the macOS traffic-light icons. If you prefer native Windows minimize/maximize/close icons instead, use `windows-native-buttons`.
+
 #### Swap tab close button side
-`tabs-swapclose.css` contains styles to place the close button for the tab on the left hand side for consistency with Safari. Can be installed with the `-c` command on the install script
+`tabs-swapclose` places the close button on the left hand side of tabs for consistency with Safari.
 
 ### Manual colour override:
 
 The theme obeys your system UI colour preferences. If you want to override it e.g. always have the dark theme, then you'll have to do the following.\
-The solution if you don't want to change your System UI colour is to do add the following to your `about:config`\
-Add: `ui.systemUsesDarkTheme` with the number value with 1 for dark, and 0 for light.\
+The solution if you don't want to change your System UI colour is to add the following to your `about:config`\
+Add: `ui.systemUsesDarkTheme` with the number value `1` for dark, and `0` for light.\
 ![Screen Shot 2021-05-04 at 7 10 19 pm](https://user-images.githubusercontent.com/6800453/116982626-60317980-ad0c-11eb-96aa-0879b05c98fc.png)
 
 Please note, you won't be able to change the System UI colour if you are using `privacy.resistFingerprinting`. This apparently is for both web pages and the System UI.
 
 ## Known bugs
 
-If it is a fresh install of Firefox, the script for MacOS should enable the settings automatically, however users who have toggled settings may need to do the `about:config` in step 4 above.\
-If for any reason the WhiteSur theme doesn't activate after using the script, follow steps 4.1 and 4.2 to toggle the stylesheets from within the Firefox settings.
+If the WhiteSur theme doesn't activate after manual installation, double-check that `toolkit.legacyUserProfileCustomizations.stylesheets` is set to `true` in `about:config` and restart Firefox.
 
 The tab background colour can be overwritten by themes installed through firefox extensions.
 e.g. if you are using a dark theme in light mode, tab backgrounds that are inactive are affected.
 Fix: Change the installed theme to appropriate colour scheme to avoid issues.
-
-If you're looking to change the directory to run the script, you can always type `bash` then drag the file into terminal. You can also type `cd` and then drag the folder and press enter to navigate to the directory.\
-Alternatively, if you're running Catalina, the default terminal is zsh, meaning you can change folders by typing the name to enter the folder e.g. `WhiteSurFirefoxThemeMacOS`
 
 
 Q: "Why bother doing this, and not just use safari?" \
