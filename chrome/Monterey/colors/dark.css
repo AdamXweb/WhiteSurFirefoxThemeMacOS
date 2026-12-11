@@ -23,6 +23,8 @@
 	--gnome-findbar-background: var(--lwt-accent-color, #373737);
 	--gnome-toolbar-color: #ffffff;
 	--gnome-toolbar-icon-fill: var(--gnome-toolbar-color);
+	--whitesur-ink: #ffffff;
+	--monterey-icon-filter: invert(88%) brightness(115%);
 	--gnome-toolbar-border-color: color-mix(in srgb, currentColor 10%, transparent);
 	--gnome-inactive-toolbar-color: color-mix(in srgb, var(--gnome-toolbar-color) 45%, var(--gnome-toolbar-background));
 	--gnome-inactive-toolbar-background: var(--lwt-accent-color, #313131);

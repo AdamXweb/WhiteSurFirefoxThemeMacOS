@@ -152,11 +152,13 @@ if [ -n "$COLOURTHEME" ] ; then
   cd "${REPO_DIR}"
   if [ -f "${REPO_DIR}/custom/theme-${COLOURTHEME}.css" ] ; then
 	echo "Enabling ${COLOURTHEME} colour theme"
-      for layout_dir in "${FIREFOX_DIR_HOME}/"${PROFILE_GLOB}"/chrome/WhiteSur/custom" \
-                        "${FIREFOX_DIR_HOME}/"${PROFILE_GLOB}"/chrome/Monterey/custom"; do
-        [ -d "$(dirname "${layout_dir}")" ] || continue
-        mkdir -p "${layout_dir}"
-        cp -rf "${REPO_DIR}/custom/theme-${COLOURTHEME}.css"                "${layout_dir}"
+      for d in "${FIREFOX_DIR_HOME}/"${PROFILE_GLOB}; do
+        [ -d "${d}" ] || continue
+        for layout in WhiteSur Monterey; do
+          [ -d "${d}/chrome/${layout}" ] || continue
+          mkdir -p "${d}/chrome/${layout}/custom"
+          cp -rf "${REPO_DIR}/custom/theme-${COLOURTHEME}.css" "${d}/chrome/${layout}/custom"
+        done
       done
   echo "${COLOURTHEME} colour theme configured"
   else
@@ -175,11 +177,13 @@ fi
 if [ "$CONTRAST" = true ] ; then
   cd "${REPO_DIR}"
 	echo "Enabling increased contrast"
-      for layout_dir in "${FIREFOX_DIR_HOME}/"${PROFILE_GLOB}"/chrome/WhiteSur/custom" \
-                        "${FIREFOX_DIR_HOME}/"${PROFILE_GLOB}"/chrome/Monterey/custom"; do
-        [ -d "$(dirname "${layout_dir}")" ] || continue
-        mkdir -p "${layout_dir}"
-        cp -rf "${REPO_DIR}/custom/increase-contrast.css"                  "${layout_dir}"
+      for d in "${FIREFOX_DIR_HOME}/"${PROFILE_GLOB}; do
+        [ -d "${d}" ] || continue
+        for layout in WhiteSur Monterey; do
+          [ -d "${d}/chrome/${layout}" ] || continue
+          mkdir -p "${d}/chrome/${layout}/custom"
+          cp -rf "${REPO_DIR}/custom/increase-contrast.css" "${d}/chrome/${layout}/custom"
+        done
       done
   echo "Increased contrast configured"
 fi
@@ -190,11 +194,13 @@ fi
 if [ "$HIGHLIGHTTAB" = true ] ; then
   cd "${REPO_DIR}"
 	echo "Enabling highlighted selected tab"
-      for layout_dir in "${FIREFOX_DIR_HOME}/"${PROFILE_GLOB}"/chrome/WhiteSur/custom" \
-                        "${FIREFOX_DIR_HOME}/"${PROFILE_GLOB}"/chrome/Monterey/custom"; do
-        [ -d "$(dirname "${layout_dir}")" ] || continue
-        mkdir -p "${layout_dir}"
-        cp -rf "${REPO_DIR}/custom/highlight-tab.css"                      "${layout_dir}"
+      for d in "${FIREFOX_DIR_HOME}/"${PROFILE_GLOB}; do
+        [ -d "${d}" ] || continue
+        for layout in WhiteSur Monterey; do
+          [ -d "${d}/chrome/${layout}" ] || continue
+          mkdir -p "${d}/chrome/${layout}/custom"
+          cp -rf "${REPO_DIR}/custom/highlight-tab.css" "${d}/chrome/${layout}/custom"
+        done
       done
   echo "Highlighted selected tab configured"
 fi

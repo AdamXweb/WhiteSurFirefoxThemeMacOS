@@ -40,7 +40,11 @@ toolbarspring {
 
 #urlbar-container,
 #wrapper-urlbar-container {
-	margin-right: auto !important;
+	margin-inline-end: auto !important;
+}
+
+#urlbar {
+	margin-inline: 0 !important;
 }
 
 :root[sizemode="maximized"] #urlbar,
@@ -160,6 +164,8 @@ toolbarspring {
 
 .searchbar-engine-one-off-item {
 	--toolbarbutton-active-background: var(--gnome-headerbar-button-active-background) !important;
+	--toolbarbutton-background-color-active: var(--gnome-headerbar-button-active-background) !important;
+	--toolbarbutton-hover-background: var(--gnome-headerbar-button-hover-background) !important;
 	--toolbarbutton-background-color-hover: var(--gnome-headerbar-button-hover-background) !important;
 	-moz-appearance: none !important;
 	background: transparent !important;

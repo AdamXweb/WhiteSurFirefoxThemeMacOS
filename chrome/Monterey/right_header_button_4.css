@@ -1,17 +1,17 @@
-#TabsToolbar, #urlbar-container {
-	margin-right: 18vw !important;
+#TabsToolbar {
+	margin-inline-end: 300px !important;
 }
 
 /* Left window titlebuttons mode */
 @media (-moz-gtk-csd-reversed-placement) {
-	#TabsToolbar, #urlbar-container {
-		margin-right: 14vw !important;
+	#TabsToolbar {
+		margin-inline-end: 240px !important;
 	}
 }
 
 /* macOS: window buttons are always on the left (this repo's adaptation) */
 @media (-moz-platform: macos) {
-	#TabsToolbar, #urlbar-container {
-		margin-right: 14vw !important;
+	#TabsToolbar {
+		margin-inline-end: 240px !important;
 	}
 }

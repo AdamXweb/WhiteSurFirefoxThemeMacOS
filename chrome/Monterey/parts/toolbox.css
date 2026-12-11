@@ -8,7 +8,7 @@
 @namespace xul "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
 
 #nav-bar, #PersonalToolbar, #toolbar-menubar, #titlebar {
-	color: var(--gnome-toolbar-color);
+	color: var(--gnome-toolbar-color) !important;
 	background: var(--gnome-toolbar-background) !important;
 }
 
@@ -105,4 +105,20 @@ toolbarbutton.bookmark-item {
 	margin: 0 2px !important;
 	border-radius: 3px !important;
 	max-height: 24px !important;
+}
+
+/* Narrow windows: when the window is too narrow to fit the URL bar and tab
+ * strip side by side, drop #TabsToolbar onto its own clean full-width row
+ * below #nav-bar instead of collapsing the tab strip to zero width.
+ * :root #TabsToolbar outranks left_header_button_*.css / right_header_button_*.css. */
+@media (max-width: 960px) {
+	:root #TabsToolbar {
+		margin-top: 0 !important;
+		margin-bottom: 0 !important;
+		margin-inline: 0 !important;
+		margin-left: 0 !important;
+		margin-right: 0 !important;
+		padding: 0 8px 6px !important;
+		background: var(--gnome-toolbar-background) !important;
+	}
 }

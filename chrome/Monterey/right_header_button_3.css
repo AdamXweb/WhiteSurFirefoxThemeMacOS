@@ -1,17 +1,19 @@
+/* Reserve enough right-side room for the default right toolbar buttons plus
+ * the dynamic Downloads indicator when it appears. */
 #TabsToolbar {
-	margin-right: 210px !important;
+	margin-inline-end: 256px !important;
 }
 
 /* Left window titlebuttons mode */
 @media (-moz-gtk-csd-reversed-placement) {
 	#TabsToolbar {
-		margin-right: 148px !important;
+		margin-inline-end: 196px !important;
 	}
 }
 
 /* macOS: window buttons are always on the left (this repo's adaptation) */
 @media (-moz-platform: macos) {
 	#TabsToolbar {
-		margin-right: 148px !important;
+		margin-inline-end: 196px !important;
 	}
 }

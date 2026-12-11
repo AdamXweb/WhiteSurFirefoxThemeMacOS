@@ -79,8 +79,8 @@
 
 /* Active tab */
 .tab-background:is([selected]) {
-	background-clip: border-box !important;
 	background: var(--gnome-tabbar-tab-active-background) !important;
+	background-clip: border-box !important;
 }
 
 .tab-background:is([selected]):-moz-window-inactive {
@@ -152,8 +152,8 @@ tab[selected]:-moz-window-inactive .tab-label {
 	margin-top: 0 !important;
 }
 
-.tabbrowser-tab[soundplaying="true"] .tab-icon-image,
-.tabbrowser-tab[muted="true"] .tab-icon-image {
+.tabbrowser-tab[soundplaying] .tab-icon-image,
+.tabbrowser-tab[muted] .tab-icon-image {
 	margin-top: 3px !important;
 	margin-left: 2px !important;
 }

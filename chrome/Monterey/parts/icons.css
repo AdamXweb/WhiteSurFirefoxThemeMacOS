@@ -825,56 +825,62 @@ treechildren::-moz-tree-image {
 	padding-inline: 0 !important;
 }
 
-/* Dark-mode icon fallback: Monterey's local SVGs use fill="context-fill",
- * which Firefox ignores for file:// userChrome images unless the user enables
- * svg.context-properties.content.enabled. Invert the replaced symbolic icons
- * in dark mode when context-properties is off so they stay legible on dark
- * toolbars and dark colour palettes instead of rendering solid black. */
-@media (prefers-color-scheme: dark) {
-	#sidebar-button .toolbarbutton-icon,
-	#nav-bar #back-button .toolbarbutton-icon,
-	#nav-bar #forward-button .toolbarbutton-icon,
-	#reload-button .toolbarbutton-icon,
-	#stop-button .toolbarbutton-icon,
-	#PanelUI-menu-button .toolbarbutton-icon,
-	#unified-extensions-button .toolbarbutton-icon,
-	:root[fxastatus="not_configured"] #fxa-toolbar-menu-button .toolbarbutton-icon,
-	#new-tab-button .toolbarbutton-icon,
-	#tabs-newtab-button .toolbarbutton-icon,
-	#alltabs-button .toolbarbutton-icon,
-	#home-button .toolbarbutton-icon,
-	#preferences-button .toolbarbutton-icon,
-	#fullscreen-button .toolbarbutton-icon,
-	#downloads-button .toolbarbutton-icon,
-	#bookmarks-menu-button .toolbarbutton-icon,
-	#history-panelmenu .toolbarbutton-icon,
-	#library-button .toolbarbutton-icon,
-	#nav-bar-overflow-button .toolbarbutton-icon,
-	#developer-button .toolbarbutton-icon,
-	#print-button .toolbarbutton-icon,
-	#find-button .toolbarbutton-icon,
-	#new-window-button .toolbarbutton-icon,
-	#privatebrowsing-button .toolbarbutton-icon,
-	#zoom-in-button .toolbarbutton-icon,
-	#zoom-out-button .toolbarbutton-icon,
-	#cut-button .toolbarbutton-icon,
-	#copy-button .toolbarbutton-icon,
-	#paste-button .toolbarbutton-icon,
-	#tracking-protection-icon,
-	#identity-icon,
-	#permissions-granted-icon,
-	#star-button:not([starred]),
-	#reader-mode-button,
-	.tab-close-button,
-	.findbar-closebutton .toolbarbutton-icon,
-	.findbar-find-previous .toolbarbutton-icon,
-	.findbar-find-next .toolbarbutton-icon,
-	.findbar-find-previous image,
-	.findbar-find-next image,
-	.bookmark-item[container] .toolbarbutton-icon,
-	.PanelUI-subView .subviewbutton-nav::after,
-	.subviewbutton-back .toolbarbutton-icon {
-		filter: invert(88%) brightness(115%) !important;
-	}
+/* Palette-driven symbolic icon colouring: Monterey replaces these icons with
+ * local file:// SVGs using fill="context-fill". Firefox ignores context-fill
+ * on file:// userChrome images unless svg.context-properties.content.enabled is
+ * true, so anchoring their fill at #000000 and driving inversion from each
+ * palette's --monterey-icon-filter keeps them legible on light and dark OS
+ * modes, on light palettes in dark OS (e.g. Catppuccin Latte), on dark
+ * palettes in light OS (e.g. Dracula), and regardless of whether the user has
+ * svg.context-properties.content.enabled turned on. */
+#sidebar-button .toolbarbutton-icon,
+#nav-bar #back-button .toolbarbutton-icon,
+#nav-bar #forward-button .toolbarbutton-icon,
+#reload-button .toolbarbutton-icon,
+#stop-button .toolbarbutton-icon,
+#PanelUI-menu-button .toolbarbutton-icon,
+#unified-extensions-button .toolbarbutton-icon,
+:root[fxastatus="not_configured"] #fxa-toolbar-menu-button .toolbarbutton-icon,
+#new-tab-button .toolbarbutton-icon,
+#tabs-newtab-button .toolbarbutton-icon,
+#alltabs-button .toolbarbutton-icon,
+#home-button .toolbarbutton-icon,
+#preferences-button .toolbarbutton-icon,
+#fullscreen-button .toolbarbutton-icon,
+#downloads-button .toolbarbutton-icon,
+#downloads-indicator-icon,
+#screenshot-button .toolbarbutton-icon,
+#bookmarks-menu-button .toolbarbutton-icon,
+#history-panelmenu .toolbarbutton-icon,
+#library-button .toolbarbutton-icon,
+#nav-bar-overflow-button .toolbarbutton-icon,
+#developer-button .toolbarbutton-icon,
+#print-button .toolbarbutton-icon,
+#find-button .toolbarbutton-icon,
+#new-window-button .toolbarbutton-icon,
+#privatebrowsing-button .toolbarbutton-icon,
+#zoom-in-button .toolbarbutton-icon,
+#zoom-out-button .toolbarbutton-icon,
+#cut-button .toolbarbutton-icon,
+#copy-button .toolbarbutton-icon,
+#paste-button .toolbarbutton-icon,
+#tabbrowser-arrowscrollbox .scrollbutton-up .toolbarbutton-icon,
+#tabbrowser-arrowscrollbox .scrollbutton-down .toolbarbutton-icon,
+#tracking-protection-icon,
+#identity-box:not(.chromeUI) #identity-icon,
+#permissions-granted-icon,
+#star-button:not([starred]),
+#reader-mode-button,
+.tab-close-button > .toolbarbutton-icon,
+.findbar-closebutton .toolbarbutton-icon,
+.findbar-find-previous .toolbarbutton-icon,
+.findbar-find-next .toolbarbutton-icon,
+.findbar-find-previous image,
+.findbar-find-next image,
+.bookmark-item[container] .toolbarbutton-icon,
+.PanelUI-subView .subviewbutton-nav::after,
+.subviewbutton-back .toolbarbutton-icon {
+	fill: #000000 !important;
+	filter: var(--monterey-icon-filter, none) !important;
 }
 
