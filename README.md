@@ -41,6 +41,29 @@ It installs into your Firefox profile all on macOS, Windows and Linux, including
 
 Run it without `--with` and it asks which optional stylesheets to include. It also labels each profile with the Firefox it belongs to (`[Release]`, `[Developer Edition]`, `[ESR]`), so you can pick the right one.
 
+### Changing your options later
+
+To switch colour theme, or add and remove optional stylesheets, name the full
+set you want. There is nothing to uninstall first, and it works when you
+already have the newest release:
+
+```bash
+fxcss profiles                                # what is installed now
+fxcss upgrade --with theme-nord,compact-tabs  # exactly these from now on
+```
+
+`--with` replaces the whole list, so include every option you want to keep:
+with `theme-dracula` and `compact-tabs` installed, `--with theme-nord` on its
+own drops `compact-tabs` too. The version you had is kept, so `fxcss rollback`
+undoes the change. Restart Firefox to see it.
+
+Not sure which colour theme you want? Look through them without touching your
+own Firefox, then switch once you have chosen:
+
+```bash
+fxcss try AdamXweb/WhiteSurFirefoxThemeMacOS --with theme-nord --dark
+```
+
 ### Keeping it up to date
 
 ```bash
@@ -206,6 +229,8 @@ The Safari layout, with another palette on top. Install with `-t <name>`, e.g. `
 Available themes: `dracula`, `catppuccin-latte`, `catppuccin-frappe`, `catppuccin-macchiato`, `catppuccin-mocha`, `nord`, `gruvbox-dark`, `gruvbox-light`, `solarized-dark`, `solarized-light`, `tokyonight`, `material-ocean`, `material-palenight`, `one-dark`, `rose-pine`, `everforest-dark`, `ayu-mirage`, `night-owl`, `github-dark`, `monokai-pro`
 
 A palette covers the window chrome, the panels (app menu, extensions, downloads, site information and permissions, the address bar's search-engine list), the bookmarks and history sidebars, the Library window, the DevTools toolbox, and the `about:` pages — `about:preferences`, `about:addons`, `about:newtab`.
+
+To change colour theme after installing, see [Changing your options later](#changing-your-options-later).
 
 **One palette at a time.** Every colour theme redefines the same set of variables, so installing two means whichever loads last silently replaces the other — the result looks like neither. `install.sh -t` takes a single name, and fxcss 0.16 or newer refuses two of them outright, naming the pair:
 
