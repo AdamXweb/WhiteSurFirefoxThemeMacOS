@@ -288,7 +288,6 @@ panelview toolbarbutton {
   }
 }
 
-.userContext-icon,
 .subviewbutton[usercontextid] > .toolbarbutton-icon:not(#hack):not(.close-button),
 #userContext-indicator {
   background-image: var(--identity-icon) !important;

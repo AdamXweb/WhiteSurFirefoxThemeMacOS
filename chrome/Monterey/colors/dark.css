@@ -21,8 +21,8 @@
 	--gnome-toolbar-background: var(--lwt-accent-color, #373737);
 	--gnome-tabstoolbar-background: var(--lwt-accent-color, #1e1e1e);
 	--gnome-findbar-background: var(--lwt-accent-color, #373737);
-	--gnome-toolbar-color: var(--toolbar-text-color, var(--toolbar-color, #ffffff));
-	--gnome-toolbar-icon-fill: var(--toolbar-text-color, var(--toolbar-color, #ffffff));
+	--gnome-toolbar-color: #ffffff;
+	--gnome-toolbar-icon-fill: var(--gnome-toolbar-color);
 	--gnome-toolbar-border-color: color-mix(in srgb, currentColor 10%, transparent);
 	--gnome-inactive-toolbar-color: color-mix(in srgb, var(--gnome-toolbar-color) 45%, var(--gnome-toolbar-background));
 	--gnome-inactive-toolbar-background: var(--lwt-accent-color, #313131);
@@ -96,7 +96,7 @@
 	--gnome-headerbar-button-active-background: color-mix(in srgb, currentColor 18%, transparent);
 
 	/* URL bar */
-	--gnome-urlbar-color: var(--toolbar-text-color, var(--toolbar-color, #ffffff));
+	--gnome-urlbar-color: #ffffff;
 	--gnome-urlbar-background: color-mix(in srgb, currentColor 10%, transparent);
 	--gnome-urlbar-border-color: color-mix(in srgb, currentColor 10%, transparent);
 	--gnome-urlbar-box-shadow: 0 3px 6px 1px rgba(0,0,0, .2), 0 5px 16px 3px rgba(0,0,0, .15), 0 0 0 1px light-dark(rgba(0,0,0,.15), rgba(0,0,0,.75));
@@ -110,16 +110,16 @@
 	--gnome-private-urlbar-background: var(--toolbar-field-background-color);
 
 	/* Tabs */
-	--gnome-tabbar-tab-color: var(--toolbar-text-color, var(--lwt-tab-text, var(--toolbar-color, #ffffff)));
+	--gnome-tabbar-tab-color: #ffffff;
 	--gnome-tabbar-tab-background: var(--lwt-accent-color, #373737);
 	--gnome-tabbar-tab-hover-background: color-mix(in srgb, var(--gnome-tabbar-tab-color) 12%, var(--gnome-tabbar-tab-background));
 	--gnome-tabbar-tab-hover-border-bottom-color: var(--gnome-toolbar-border-color);
-	--gnome-tabbar-tab-hover-color: var(--toolbar-text-color, var(--lwt-tab-text, var(--toolbar-color)));
+	--gnome-tabbar-tab-hover-color: #ffffff;
 	--gnome-tabbar-tab-active-background: color-mix(in srgb, var(--gnome-tabbar-tab-color) 15%, var(--gnome-tabbar-tab-background));
 	--gnome-tabbar-tab-active-border-bottom-color: color-mix(in srgb, var(--gnome-tabbar-tab-color) 12%, var(--gnome-tabbar-tab-background));
-	--gnome-tabbar-tab-active-color: var(--toolbar-text-color, var(--lwt-tab-text, var(--toolbar-color)));
+	--gnome-tabbar-tab-active-color: #ffffff;
 	--gnome-tabbar-tab-active-hover-background: color-mix(in srgb, var(--gnome-tabbar-tab-color) 20%, var(--gnome-tabbar-tab-background));
-	--gnome-inactive-tabbar-tab-color: var(--toolbar-text-color, var(--lwt-tab-text, var(--toolbar-color)));
+	--gnome-inactive-tabbar-tab-color: rgba(255, 255, 255, 0.55);
 	--gnome-inactive-tabbar-tab-background: var(--gnome-tabstoolbar-background);
 	--gnome-inactive-tabbar-tab-active-background: color-mix(in srgb, var(--gnome-tabbar-tab-color) 8%, var(--gnome-tabbar-tab-background));
 	--gnome-inactive-tabbar-tab-active-border-bottom-color: var(--gnome-tabbar-tab-active-border-bottom-color);

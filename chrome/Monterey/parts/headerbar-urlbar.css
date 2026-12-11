@@ -17,6 +17,8 @@ toolbarspring {
 	box-shadow: none !important;
 	width: 360px !important;
 	min-width: 360px !important;
+	max-width: 360px !important;
+	flex: 0 0 360px !important;
 }
 
 #urlbar[focused="true"]:not([suppress-focus-border]) > .urlbar-background,
@@ -28,11 +30,17 @@ toolbarspring {
 .urlbar-container,
 #wrapper-urlbar-container,
 .wrapper-urlbar-container,
-#urlbar .urlbar-input-container,
 #urlbar .urlbar-input-container {
 	padding: 0 !important;
 	width: 360px !important;
 	min-width: 360px !important;
+	max-width: 360px !important;
+	flex: 0 0 360px !important;
+}
+
+#urlbar-container,
+#wrapper-urlbar-container {
+	margin-right: auto !important;
 }
 
 :root[sizemode="maximized"] #urlbar,
@@ -42,6 +50,8 @@ toolbarspring {
 :root[sizemode="maximized"] .wrapper-urlbar-container {
 	width: 360px !important;
 	min-width: 360px !important;
+	max-width: 360px !important;
+	flex: 0 0 360px !important;
 }
 
 .urlbar-background,
@@ -150,7 +160,7 @@ toolbarspring {
 
 .searchbar-engine-one-off-item {
 	--toolbarbutton-active-background: var(--gnome-headerbar-button-active-background) !important;
-	--toolbarbutton-hover-background: var(--gnome-headerbar-button-hover-background) !important;
+	--toolbarbutton-background-color-hover: var(--gnome-headerbar-button-hover-background) !important;
 	-moz-appearance: none !important;
 	background: transparent !important;
 	box-shadow: none !important;

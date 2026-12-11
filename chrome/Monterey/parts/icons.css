@@ -717,7 +717,7 @@ toolbar:not([brighttext]) .webextension-browser-action:-moz-lwtheme {
 	list-style-image: url("../icons/multi-account-container.svg") !important;
 }
 
-.userContext-icon, .subviewbutton[usercontextid] > .toolbarbutton-icon, #userContext-indicator {
+.subviewbutton[usercontextid] > .toolbarbutton-icon, #userContext-indicator {
 	background-image: var(--identity-icon) !important;
 	-moz-context-properties: fill;
 	fill: var(--identity-icon-color) !important;
@@ -823,5 +823,58 @@ treechildren::-moz-tree-image {
 	padding: 0 !important;
 	padding-block: 0 !important;
 	padding-inline: 0 !important;
+}
+
+/* Dark-mode icon fallback: Monterey's local SVGs use fill="context-fill",
+ * which Firefox ignores for file:// userChrome images unless the user enables
+ * svg.context-properties.content.enabled. Invert the replaced symbolic icons
+ * in dark mode when context-properties is off so they stay legible on dark
+ * toolbars and dark colour palettes instead of rendering solid black. */
+@media (prefers-color-scheme: dark) {
+	#sidebar-button .toolbarbutton-icon,
+	#nav-bar #back-button .toolbarbutton-icon,
+	#nav-bar #forward-button .toolbarbutton-icon,
+	#reload-button .toolbarbutton-icon,
+	#stop-button .toolbarbutton-icon,
+	#PanelUI-menu-button .toolbarbutton-icon,
+	#unified-extensions-button .toolbarbutton-icon,
+	:root[fxastatus="not_configured"] #fxa-toolbar-menu-button .toolbarbutton-icon,
+	#new-tab-button .toolbarbutton-icon,
+	#tabs-newtab-button .toolbarbutton-icon,
+	#alltabs-button .toolbarbutton-icon,
+	#home-button .toolbarbutton-icon,
+	#preferences-button .toolbarbutton-icon,
+	#fullscreen-button .toolbarbutton-icon,
+	#downloads-button .toolbarbutton-icon,
+	#bookmarks-menu-button .toolbarbutton-icon,
+	#history-panelmenu .toolbarbutton-icon,
+	#library-button .toolbarbutton-icon,
+	#nav-bar-overflow-button .toolbarbutton-icon,
+	#developer-button .toolbarbutton-icon,
+	#print-button .toolbarbutton-icon,
+	#find-button .toolbarbutton-icon,
+	#new-window-button .toolbarbutton-icon,
+	#privatebrowsing-button .toolbarbutton-icon,
+	#zoom-in-button .toolbarbutton-icon,
+	#zoom-out-button .toolbarbutton-icon,
+	#cut-button .toolbarbutton-icon,
+	#copy-button .toolbarbutton-icon,
+	#paste-button .toolbarbutton-icon,
+	#tracking-protection-icon,
+	#identity-icon,
+	#permissions-granted-icon,
+	#star-button:not([starred]),
+	#reader-mode-button,
+	.tab-close-button,
+	.findbar-closebutton .toolbarbutton-icon,
+	.findbar-find-previous .toolbarbutton-icon,
+	.findbar-find-next .toolbarbutton-icon,
+	.findbar-find-previous image,
+	.findbar-find-next image,
+	.bookmark-item[container] .toolbarbutton-icon,
+	.PanelUI-subView .subviewbutton-nav::after,
+	.subviewbutton-back .toolbarbutton-icon {
+		filter: invert(88%) brightness(115%) !important;
+	}
 }
 
