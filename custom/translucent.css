@@ -1,0 +1,105 @@
+/* Translucent / macOS vibrancy effect (#31).
+ * install.sh -T / install.ps1 -Translucent
+ *
+ * Gives the header bar, bookmarks bar, tab strip, sidebar, find bar, and
+ * popups a frosted Safari-style translucent appearance derived from the active
+ * palette via color-mix(). On macOS, native window-titlebar vibrancy lets the
+ * desktop wallpaper bleed through behind the chrome; on Linux and Windows it
+ * pairs with compositor blur (KDE/Hyprland/Mica) and stays legible on solid
+ * compositors without turning opaque black.
+ *
+ * Note: for behind-window blur on macOS, ensure Firefox's pref
+ * widget.macos.titlebar-blend-mode.behind-window is enabled (default true on
+ * current Firefox) and disable macOS "Reduce transparency". */
+
+@namespace xul "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
+
+:root {
+	--whitesur-translucent-header: color-mix(in srgb, var(--gnome-headerbar-background) 74%, transparent);
+	--whitesur-translucent-toolbar: color-mix(in srgb, var(--gnome-toolbar-background) 74%, transparent);
+	--whitesur-translucent-tabstrip: color-mix(in srgb, var(--gnome-tabstoolbar-background) 68%, transparent);
+	--whitesur-translucent-tab: color-mix(in srgb, var(--gnome-tabbar-tab-background) 66%, transparent);
+	--whitesur-translucent-tab-active: color-mix(in srgb, var(--gnome-tabbar-tab-active-background) 84%, transparent);
+	--whitesur-translucent-sidebar: color-mix(in srgb, var(--gnome-sidebar-background) 78%, transparent);
+	--whitesur-translucent-popover: color-mix(in srgb, var(--gnome-popover-background) 82%, transparent);
+}
+
+/* Native macOS vibrancy surface on the browser window chrome */
+@media (-moz-platform: macos) {
+	:root,
+	#main-window,
+	#navigator-toolbox {
+		background-color: transparent !important;
+		-moz-default-appearance: -moz-window-titlebar !important;
+	}
+}
+
+/* Frosted toolbars */
+#nav-bar,
+:root[tabsintitlebar] #nav-bar {
+	background: var(--whitesur-translucent-header) !important;
+}
+
+#PersonalToolbar,
+#toolbar-menubar {
+	background: var(--whitesur-translucent-toolbar) !important;
+}
+
+#TabsToolbar {
+	background: var(--whitesur-translucent-tabstrip) !important;
+}
+
+/* Translucent tabs with a crisper active tab so selection stays clear */
+.tab-background:not([selected]) {
+	background-color: var(--whitesur-translucent-tab) !important;
+}
+
+.tab-background[selected] {
+	background-color: var(--whitesur-translucent-tab-active) !important;
+}
+
+#TabsToolbar .toolbarbutton-1:not(:hover) {
+	background: var(--whitesur-translucent-tab) !important;
+	background-color: var(--whitesur-translucent-tab) !important;
+}
+
+/* Translucent URL bar, sidebar, and find bar */
+#urlbar:not([breakout-extend]) .urlbar-input-container {
+	background-color: color-mix(in srgb, var(--gnome-urlbar-background) 78%, transparent) !important;
+}
+
+#sidebar-box,
+#sidebar,
+sidebar-main {
+	--sidebar-background-color: var(--whitesur-translucent-sidebar) !important;
+	background-color: var(--whitesur-translucent-sidebar) !important;
+}
+
+findbar {
+	background: var(--whitesur-translucent-toolbar) !important;
+	backdrop-filter: blur(18px) !important;
+}
+
+/* Frosted arrow panels & dropdowns */
+panel[type="arrow"]:not(.tooltip-xul-wrapper),
+.searchmode-switcher-panel {
+	--panel-background-color: var(--whitesur-translucent-popover) !important;
+}
+
+panel[type="arrow"]:not(.tooltip-xul-wrapper)::part(content),
+#urlbar .urlbarView-background {
+	backdrop-filter: blur(20px) !important;
+}
+
+/* Respect the OS Reduce Transparency accessibility setting */
+@media (prefers-reduced-transparency: reduce) {
+	:root {
+		--whitesur-translucent-header: var(--gnome-headerbar-background);
+		--whitesur-translucent-toolbar: var(--gnome-toolbar-background);
+		--whitesur-translucent-tabstrip: var(--gnome-tabstoolbar-background);
+		--whitesur-translucent-tab: var(--gnome-tabbar-tab-background);
+		--whitesur-translucent-tab-active: var(--gnome-tabbar-tab-active-background);
+		--whitesur-translucent-sidebar: var(--gnome-sidebar-background);
+		--whitesur-translucent-popover: var(--gnome-popover-background);
+	}
+}

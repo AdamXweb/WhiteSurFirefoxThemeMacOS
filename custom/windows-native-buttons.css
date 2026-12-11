@@ -1,0 +1,103 @@
+/* Keep native Windows minimize/maximize/close window controls instead of
+ * macOS traffic lights (#97).
+ * install.sh -N / install.ps1 -WindowsNativeButtons
+ *
+ * Scoped strictly to Windows: reverts the macOS traffic-light SVGs from
+ * parts/titlebutton-{light,dark}.css and restores Firefox's native Windows
+ * caption glyphs, positioned on the right in standard Min / Max / Close order
+ * while preserving WhiteSur's toolbar spacing and palette colours. */
+
+@namespace xul "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
+
+@media (-moz-platform: windows) {
+	/* Place native Windows controls on the right in Min / Max / Close order */
+	:root:not([inFullscreen]) #TabsToolbar .titlebar-buttonbox-container,
+	:root:not([inFullscreen]) #TabsToolbar-buttonbox-container {
+		left: auto !important;
+		right: 4px !important;
+		top: 0 !important;
+		height: 46px !important;
+		display: flex !important;
+		align-items: center !important;
+		padding: 0 !important;
+	}
+
+	:root[sizemode="maximized"] .titlebar-buttonbox {
+		left: auto !important;
+		right: 0 !important;
+		top: 0 !important;
+	}
+
+	#TabsToolbar .titlebar-button.titlebar-close {
+		order: 1 !important;
+	}
+
+	/* Shift nav-bar padding from left (macOS traffic lights) to right */
+	:root:not([inFullscreen]) #nav-bar {
+		padding-left: 10px !important;
+		padding-right: 120px !important;
+	}
+
+	/* Strip WhiteSur's traffic-light background SVGs across all states */
+	:root #TabsToolbar .titlebar-buttonbox .titlebar-button,
+	:root #TabsToolbar .titlebar-buttonbox:hover .titlebar-button,
+	:root #TabsToolbar .titlebar-buttonbox:hover .titlebar-button:hover,
+	:root #TabsToolbar .titlebar-buttonbox:hover .titlebar-button:active,
+	:root #TabsToolbar:-moz-window-inactive .titlebar-buttonbox .titlebar-button,
+	:root #TabsToolbar:-moz-window-inactive .titlebar-buttonbox:hover .titlebar-button {
+		background: transparent !important;
+		background-image: none !important;
+	}
+
+	/* Restore native Windows caption glyphs (undoing parts/windows.css) */
+	.titlebar-button {
+		padding: 8px 12px !important;
+		border-radius: 6px !important;
+		color: var(--gnome-toolbar-color) !important;
+		stroke: currentColor !important;
+		-moz-context-properties: stroke, fill !important;
+	}
+
+	.titlebar-button > .toolbarbutton-icon {
+		list-style-image: revert !important;
+		width: 12px !important;
+		height: 12px !important;
+	}
+
+	.titlebar-button::before {
+		display: revert !important;
+	}
+
+	/* Standard Windows hover feedback */
+	.titlebar-button:not(.titlebar-close):hover {
+		background-color: var(--gnome-headerbar-button-hover-background) !important;
+	}
+
+	.titlebar-button:not(.titlebar-close):hover:active {
+		background-color: var(--gnome-headerbar-button-active-background) !important;
+	}
+
+	.titlebar-button.titlebar-close:hover {
+		background-color: #e81123 !important;
+		color: #ffffff !important;
+		stroke: #ffffff !important;
+	}
+
+	.titlebar-button.titlebar-close:hover:active {
+		background-color: #c50f1f !important;
+		color: #ffffff !important;
+		stroke: #ffffff !important;
+	}
+
+	/* Fullscreen exit controls on the right */
+	:root[inFullscreen] #window-controls {
+		left: auto !important;
+		right: 4px !important;
+		top: 8px !important;
+	}
+
+	:root[inFullscreen] #nav-bar {
+		padding-left: 10px !important;
+		padding-right: 90px !important;
+	}
+}

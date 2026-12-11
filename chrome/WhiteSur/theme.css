@@ -33,7 +33,10 @@
 @import "custom/noidentity.css";
 @import "custom/standard-urlbar.css";
 @import "custom/windows-swapclose.css";
+@import "custom/windows-native-buttons.css";
 @import "custom/compact-tabs.css";
+@import "custom/rounded-tabs.css";
+@import "custom/favicon-only-overflow.css";
 @import "custom/highlight-tab.css";
 /* Colour themes (-t flag installs exactly one of these) */
 @import "custom/theme-dracula.css";
@@ -56,6 +59,10 @@
 @import "custom/theme-night-owl.css";
 @import "custom/theme-github-dark.css";
 @import "custom/theme-monokai-pro.css";
+
+/* Translucent / vibrancy mode (-T): after every palette so it mixes from the
+ * active palette's surface colours, and before contrast mode so -i still wins. */
+@import "custom/translucent.css";
 
 /* After every palette: it derives the unfocused window's colours from the
  * palette's focused ones, so it has to come later than they do. */

@@ -1,0 +1,43 @@
+/* Show only favicons on unselected tabs when the horizontal tab strip
+ * overflows, like Safari (#136).  install.sh -F / install.ps1 -FaviconOverflow
+ *
+ * When enough tabs are open horizontally that Firefox switches to
+ * closebuttons="activetab" (hiding close buttons on background tabs because
+ * only a few characters of title fit anyway), hide the truncated title on
+ * unselected tabs and centre their favicons instead.
+ *
+ * The selected tab always keeps its title and close button, pinned tabs are
+ * unaffected, and vertical tabs stay untouched. */
+
+@namespace xul "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
+
+#tabbrowser-tabs[closebuttons="activetab"][orient="horizontal"] .tabbrowser-tab:not([selected]):not([pinned]) .tab-label-container,
+#tabbrowser-tabs[closebuttons="activetab"][orient="horizontal"] .tabbrowser-tab:not([selected]):not([pinned]) .tab-close-button {
+	display: none !important;
+}
+
+/* Shrink unselected tabs so favicons pack cleanly like Safari instead of
+ * leaving wide empty bars beside each 16px icon. */
+#tabbrowser-tabs[closebuttons="activetab"][orient="horizontal"] .tabbrowser-tab:not([selected]):not([pinned]) {
+	min-width: 42px !important;
+	max-width: 56px !important;
+}
+
+/* Keep the favicon centred cleanly inside the compact icon-only tab.
+ * Match parts/tabsbar.css's #tabbrowser-tabs #tabbrowser-arrowscrollbox
+ * specificity and clear Firefox's default tab-icon end margin so flexbox
+ * justify-content: center places the 16px icon dead centre. */
+#tabbrowser-tabs[closebuttons="activetab"][orient="horizontal"] .tabbrowser-tab:not([selected]):not([pinned]) .tab-content {
+	justify-content: center !important;
+	padding-inline: 0 !important;
+}
+
+#tabbrowser-tabs[closebuttons="activetab"][orient="horizontal"] #tabbrowser-arrowscrollbox .tabbrowser-tab:not([selected]):not([pinned]) .tab-icon-stack,
+#tabbrowser-tabs[closebuttons="activetab"][orient="horizontal"] #tabbrowser-arrowscrollbox .tabbrowser-tab:not([selected]):not([pinned]):not([busy]) .tab-icon-image,
+#tabbrowser-tabs[closebuttons="activetab"][orient="horizontal"] #tabbrowser-arrowscrollbox .tabbrowser-tab:not([selected]):not([pinned]) .tab-icon-image,
+#tabbrowser-tabs[closebuttons="activetab"][orient="horizontal"] #tabbrowser-arrowscrollbox .tabbrowser-tab:not([selected]):not([pinned]) .tab-throbber,
+#tabbrowser-tabs[closebuttons="activetab"][orient="horizontal"] #tabbrowser-arrowscrollbox .tabbrowser-tab:not([selected]):not([pinned]) .tab-throbber-fallback {
+	margin-inline: 0 !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}

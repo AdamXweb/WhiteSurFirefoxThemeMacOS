@@ -1,0 +1,68 @@
+/* Rounded, slimmer Safari-15-style tabs (#107).
+ * install.sh -R / install.ps1 -RoundedTabs
+ *
+ * Gives horizontal tabs rounded pill-like corners inset cleanly inside the
+ * tab strip, with a slimmer 30px height and subtle separation instead of flat
+ * edge-to-edge divider lines. Composes with all 22 colour palettes,
+ * highlight-tab (-a), increase-contrast (-i), private windows, and vertical
+ * tabs (vertical tabs keep their own layout). */
+
+@namespace xul "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
+
+/* Slimmer horizontal tab strip */
+#tabbrowser-tabs[orient="horizontal"],
+#tabbrowser-tabs[orient="horizontal"] arrowscrollbox {
+	height: 30px !important;
+	min-height: 30px !important;
+}
+
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab {
+	min-height: 30px !important;
+	height: 30px !important;
+	padding-inline: 2px !important;
+}
+
+#TabsToolbar .toolbarbutton-1 {
+	height: 30px !important;
+}
+
+/* Inset rounded tab capsules */
+#tabbrowser-tabs[orient="horizontal"] .tab-background {
+	border-radius: 7px !important;
+	margin-block: 3px !important;
+	margin-inline: 1px !important;
+	min-height: 24px !important;
+}
+
+/* Drop the flat edge-to-edge vertical divider between unselected tabs: the
+ * rounded capsules already separate visually on the tab strip. */
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]):not([selected]) + .tabbrowser-tab:not([selected]) > .tab-stack > .tab-background {
+	border-inline-start: none !important;
+}
+
+/* Selected tab: clean floating card with subtle depth, no flat side bars.
+ * Wrapped in :where() so its specificity stays below custom/highlight-tab.css
+ * (.tabbrowser-tab[selected] > .tab-stack > .tab-background) and -R + -a
+ * compose cleanly. */
+:where(#tabbrowser-tabs[orient="horizontal"]) .tab-background[selected] {
+	margin-inline: 1px !important;
+	box-shadow:
+		0 1px 2px rgba(0, 0, 0, 0.12),
+		0 0 0 1px color-mix(in srgb, var(--gnome-toolbar-border-color) 70%, transparent) !important;
+}
+
+/* Hover on background tabs: keep the rounded capsule clean without full-width
+ * top/bottom inset lines. */
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected]) {
+	box-shadow: none !important;
+}
+
+/* Round the container accent line cleanly with the tab corners */
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[usercontextid] > .tab-stack > .tab-background {
+	border-top-width: 2px !important;
+}
+
+/* Keep the strip's new-tab button rounded to match */
+#TabsToolbar .toolbarbutton-1 > .toolbarbutton-icon {
+	border-radius: 6px !important;
+}
