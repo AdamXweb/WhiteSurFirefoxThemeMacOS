@@ -1,0 +1,138 @@
+/* Keep native Windows minimize/maximize/close window controls instead of
+ * macOS traffic lights (#97).
+ * install.sh -N / install.ps1 -WindowsNativeButtons
+ *
+ * Scoped strictly to Windows: strips WhiteSur's macOS traffic-light SVGs from
+ * parts/titlebutton-{light,dark}.css and explicitly restores Firefox's native
+ * Windows caption glyphs, positioned on the inline end in standard
+ * Min / Max / Close order while preserving WhiteSur's toolbar spacing and
+ * palette colours. */
+
+@namespace xul "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
+
+@media (-moz-platform: windows) {
+	/* Place native Windows controls on the inline end in Min / Max / Close order */
+	:root:not([inFullscreen]) #TabsToolbar .titlebar-buttonbox-container,
+	:root:not([inFullscreen]) #TabsToolbar-buttonbox-container {
+		inset-inline-start: auto !important;
+		inset-inline-end: 4px !important;
+		left: auto !important;
+		top: 0 !important;
+		height: 46px !important;
+		display: flex !important;
+		align-items: center !important;
+		padding: 0 !important;
+	}
+
+	:root[sizemode="maximized"] .titlebar-buttonbox {
+		inset-inline-start: auto !important;
+		inset-inline-end: 0 !important;
+		left: auto !important;
+		top: 0 !important;
+	}
+
+	#TabsToolbar .titlebar-button.titlebar-close {
+		order: 1 !important;
+	}
+
+	/* Shift nav-bar padding from inline-start (macOS traffic lights) to inline-end.
+	 * When vertical tabs are active, Firefox moves the caption buttons into
+	 * #nav-bar in flow, so no extra right padding is needed there. */
+	:root:not([inFullscreen]):not([sidebar-vertical-tabs]) #nav-bar {
+		padding-inline-start: 10px !important;
+		padding-inline-end: 120px !important;
+	}
+
+	:root:not([inFullscreen])[sidebar-vertical-tabs] #nav-bar {
+		padding-inline-start: 10px !important;
+		padding-inline-end: 4px !important;
+	}
+
+	/* Strip ONLY WhiteSur's traffic-light background-image SVGs (leaving
+	 * background-color free for the hover/active rules below). */
+	:root #TabsToolbar .titlebar-buttonbox .titlebar-button,
+	:root #TabsToolbar .titlebar-buttonbox:hover .titlebar-button,
+	:root #TabsToolbar .titlebar-buttonbox:hover .titlebar-button:hover,
+	:root #TabsToolbar .titlebar-buttonbox:hover .titlebar-button:active,
+	:root #TabsToolbar:-moz-window-inactive .titlebar-buttonbox .titlebar-button,
+	:root #TabsToolbar:-moz-window-inactive .titlebar-buttonbox:hover .titlebar-button,
+	:root[inFullscreen] #window-controls #restore-button {
+		background-image: none !important;
+	}
+
+	/* Restore native Windows caption glyphs explicitly (userChrome's `revert`
+	 * skips Firefox's author-origin rules and would leave icons blank). */
+	.titlebar-button {
+		padding: 8px 12px !important;
+		border-radius: 6px !important;
+		background-color: transparent !important;
+		color: var(--gnome-toolbar-color) !important;
+		stroke: currentColor !important;
+		fill: currentColor !important;
+		-moz-context-properties: stroke, fill !important;
+	}
+
+	.titlebar-button > .toolbarbutton-icon {
+		width: 12px !important;
+		height: 12px !important;
+	}
+
+	.titlebar-min > .toolbarbutton-icon,
+	#window-controls #minimize-button > .toolbarbutton-icon {
+		list-style-image: url("chrome://browser/skin/window-controls/minimize.svg") !important;
+	}
+
+	.titlebar-max > .toolbarbutton-icon {
+		list-style-image: url("chrome://browser/skin/window-controls/maximize.svg") !important;
+	}
+
+	.titlebar-restore > .toolbarbutton-icon,
+	#window-controls #restore-button > .toolbarbutton-icon {
+		list-style-image: url("chrome://browser/skin/window-controls/restore.svg") !important;
+	}
+
+	.titlebar-close > .toolbarbutton-icon,
+	#window-controls #close-button > .toolbarbutton-icon {
+		list-style-image: url("chrome://browser/skin/window-controls/close.svg") !important;
+	}
+
+	/* Standard Windows hover & pressed feedback with full specificity */
+	:root #TabsToolbar .titlebar-buttonbox:hover .titlebar-button:not(.titlebar-close):hover,
+	.titlebar-button:not(.titlebar-close):hover {
+		background-color: var(--gnome-headerbar-button-hover-background) !important;
+	}
+
+	:root #TabsToolbar .titlebar-buttonbox:hover .titlebar-button:not(.titlebar-close):hover:active,
+	.titlebar-button:not(.titlebar-close):hover:active {
+		background-color: var(--gnome-headerbar-button-active-background) !important;
+	}
+
+	:root #TabsToolbar .titlebar-buttonbox:hover .titlebar-button.titlebar-close:hover,
+	.titlebar-button.titlebar-close:hover {
+		background-color: #e81123 !important;
+		color: #ffffff !important;
+		stroke: #ffffff !important;
+		fill: #ffffff !important;
+	}
+
+	:root #TabsToolbar .titlebar-buttonbox:hover .titlebar-button.titlebar-close:hover:active,
+	.titlebar-button.titlebar-close:hover:active {
+		background-color: #c50f1f !important;
+		color: #ffffff !important;
+		stroke: #ffffff !important;
+		fill: #ffffff !important;
+	}
+
+	/* Fullscreen exit controls on the inline end */
+	:root[inFullscreen] #window-controls {
+		inset-inline-start: auto !important;
+		inset-inline-end: 4px !important;
+		left: auto !important;
+		top: 8px !important;
+	}
+
+	:root[inFullscreen] #nav-bar {
+		padding-inline-start: 10px !important;
+		padding-inline-end: 90px !important;
+	}
+}

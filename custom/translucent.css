@@ -1,0 +1,186 @@
+/* Translucent / macOS vibrancy effect (#31).
+ * install.sh -T / install.ps1 -Translucent
+ *
+ * Gives the header bar, bookmarks bar, tab strip, sidebar, and find bar a
+ * frosted Safari-style translucent appearance derived from the active palette
+ * via color-mix(). Covers focused, unfocused, and private windows alike.
+ *
+ * Everything is gated on (prefers-reduced-transparency: no-preference) and
+ * reads --whitesur-translucent-alpha so OS Reduce Transparency, OS Increase
+ * Contrast (prefers-contrast: more), and install.sh -i all cleanly return
+ * every surface to 100% opaque.
+ *
+ * Note: on macOS Firefox 162, behind-window wallpaper blur requires enabling
+ * widget.macos.titlebar-blend-mode.behind-window in about:config (it defaults
+ * to false) and keeping macOS "Reduce transparency" off. */
+
+@namespace xul "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
+
+@media (prefers-reduced-transparency: no-preference) {
+	:root {
+		--whitesur-translucent-header: color-mix(in srgb, var(--gnome-headerbar-background) var(--whitesur-translucent-alpha, 74%), transparent);
+		--whitesur-translucent-toolbar: color-mix(in srgb, var(--gnome-toolbar-background) var(--whitesur-translucent-alpha, 74%), transparent);
+		--whitesur-translucent-tabstrip: color-mix(in srgb, var(--gnome-tabstoolbar-background) var(--whitesur-translucent-alpha, 68%), transparent);
+		--whitesur-translucent-tab: color-mix(in srgb, var(--gnome-tabbar-tab-background) var(--whitesur-translucent-alpha, 66%), transparent);
+		--whitesur-translucent-tab-active: color-mix(in srgb, var(--gnome-tabbar-tab-active-background) var(--whitesur-translucent-active-alpha, 84%), transparent);
+		--whitesur-translucent-urlbar: color-mix(in srgb, var(--gnome-urlbar-background) var(--whitesur-translucent-alpha, 78%), transparent);
+		--whitesur-translucent-sidebar: color-mix(in srgb, var(--gnome-sidebar-background) var(--whitesur-translucent-alpha, 78%), transparent);
+		--whitesur-translucent-findbar: color-mix(in srgb, var(--gnome-findbar-background) var(--whitesur-translucent-alpha, 74%), transparent);
+
+		/* Unfocused window translucent variants (derived from inactive-window.css) */
+		--whitesur-translucent-inactive-header: color-mix(in srgb, var(--gnome-inactive-headerbar-background) var(--whitesur-translucent-alpha, 78%), transparent);
+		--whitesur-translucent-inactive-toolbar: color-mix(in srgb, var(--gnome-inactive-toolbar-background) var(--whitesur-translucent-alpha, 78%), transparent);
+		--whitesur-translucent-inactive-tabstrip: color-mix(in srgb, var(--whitesur-inactive-tabstoolbar-background) var(--whitesur-translucent-alpha, 72%), transparent);
+		--whitesur-translucent-inactive-tab: color-mix(in srgb, var(--whitesur-inactive-tab-background) var(--whitesur-translucent-alpha, 70%), transparent);
+		--whitesur-translucent-inactive-tab-active: color-mix(in srgb, var(--gnome-inactive-tabbar-tab-active-background) var(--whitesur-translucent-active-alpha, 86%), transparent);
+		--whitesur-translucent-inactive-urlbar: color-mix(in srgb, var(--whitesur-inactive-urlbar-background) var(--whitesur-translucent-alpha, 80%), transparent);
+		--whitesur-translucent-inactive-sidebar: color-mix(in srgb, var(--whitesur-inactive-sidebar-background) var(--whitesur-translucent-alpha, 80%), transparent);
+		--whitesur-translucent-inactive-findbar: color-mix(in srgb, var(--whitesur-inactive-findbar-background) var(--whitesur-translucent-alpha, 78%), transparent);
+	}
+
+	/* Private window translucent variants (derived from private-window.css) */
+	:root[privatebrowsingmode="temporary"] {
+		--whitesur-translucent-header: color-mix(in srgb, var(--whitesur-private-headerbar-background) var(--whitesur-translucent-alpha, 74%), transparent);
+		--whitesur-translucent-toolbar: color-mix(in srgb, var(--whitesur-private-toolbar-background) var(--whitesur-translucent-alpha, 74%), transparent);
+		--whitesur-translucent-tabstrip: color-mix(in srgb, var(--whitesur-private-tabstoolbar-background) var(--whitesur-translucent-alpha, 68%), transparent);
+		--whitesur-translucent-tab: color-mix(in srgb, var(--whitesur-private-tab-background) var(--whitesur-translucent-alpha, 66%), transparent);
+		--whitesur-translucent-tab-active: color-mix(in srgb, var(--whitesur-private-tab-active-background) var(--whitesur-translucent-active-alpha, 84%), transparent);
+		--whitesur-translucent-urlbar: color-mix(in srgb, var(--whitesur-private-urlbar-background) var(--whitesur-translucent-alpha, 78%), transparent);
+		--whitesur-translucent-findbar: color-mix(in srgb, var(--whitesur-private-findbar-background) var(--whitesur-translucent-alpha, 74%), transparent);
+
+		--whitesur-translucent-inactive-header: color-mix(in srgb, var(--whitesur-private-inactive-headerbar-background) var(--whitesur-translucent-alpha, 78%), transparent);
+		--whitesur-translucent-inactive-toolbar: color-mix(in srgb, var(--whitesur-private-inactive-toolbar-background) var(--whitesur-translucent-alpha, 78%), transparent);
+		--whitesur-translucent-inactive-tabstrip: color-mix(in srgb, var(--whitesur-private-inactive-tabstoolbar-background) var(--whitesur-translucent-alpha, 72%), transparent);
+		--whitesur-translucent-inactive-tab: color-mix(in srgb, var(--whitesur-private-inactive-tab-background) var(--whitesur-translucent-alpha, 70%), transparent);
+		--whitesur-translucent-inactive-tab-active: color-mix(in srgb, var(--whitesur-private-inactive-tab-active-background) var(--whitesur-translucent-active-alpha, 86%), transparent);
+		--whitesur-translucent-inactive-urlbar: color-mix(in srgb, var(--whitesur-private-inactive-urlbar-background) var(--whitesur-translucent-alpha, 80%), transparent);
+		--whitesur-translucent-inactive-findbar: color-mix(in srgb, var(--whitesur-private-inactive-findbar-background) var(--whitesur-translucent-alpha, 78%), transparent);
+	}
+
+	/* Native macOS vibrancy surface on the browser window chrome */
+	@media (-moz-platform: macos) {
+		:root,
+		#main-window,
+		#navigator-toolbox {
+			background-color: transparent !important;
+			appearance: auto !important;
+			-moz-default-appearance: -moz-window-titlebar !important;
+		}
+	}
+
+	/* Frosted toolbars (focused & private) */
+	#nav-bar,
+	:root[tabsintitlebar] #nav-bar,
+	:root[privatebrowsingmode="temporary"] #nav-bar,
+	:root[privatebrowsingmode="temporary"][tabsintitlebar] #nav-bar {
+		background: var(--whitesur-translucent-header) !important;
+	}
+
+	#PersonalToolbar,
+	#toolbar-menubar,
+	:root[privatebrowsingmode="temporary"] #PersonalToolbar,
+	:root[privatebrowsingmode="temporary"] #toolbar-menubar {
+		background: var(--whitesur-translucent-toolbar) !important;
+	}
+
+	#TabsToolbar,
+	:root[privatebrowsingmode="temporary"] #TabsToolbar {
+		background: var(--whitesur-translucent-tabstrip) !important;
+	}
+
+	/* Frosted toolbars (unfocused & unfocused private) */
+	#nav-bar:-moz-window-inactive,
+	:root[tabsintitlebar] #nav-bar:-moz-window-inactive,
+	:root[privatebrowsingmode="temporary"] #nav-bar:-moz-window-inactive,
+	:root[privatebrowsingmode="temporary"][tabsintitlebar] #nav-bar:-moz-window-inactive {
+		background: var(--whitesur-translucent-inactive-header) !important;
+	}
+
+	#PersonalToolbar:-moz-window-inactive,
+	#toolbar-menubar:-moz-window-inactive,
+	:root[privatebrowsingmode="temporary"] #PersonalToolbar:-moz-window-inactive,
+	:root[privatebrowsingmode="temporary"] #toolbar-menubar:-moz-window-inactive {
+		background: var(--whitesur-translucent-inactive-toolbar) !important;
+	}
+
+	#TabsToolbar:-moz-window-inactive,
+	:root[privatebrowsingmode="temporary"] #TabsToolbar:-moz-window-inactive {
+		background: var(--whitesur-translucent-inactive-tabstrip) !important;
+	}
+
+	/* Translucent tabs with a crisper active tab so selection stays clear */
+	.tab-background:not([selected]),
+	:root[privatebrowsingmode="temporary"] .tab-background:not([selected]) {
+		background-color: var(--whitesur-translucent-tab) !important;
+	}
+
+	.tab-background[selected],
+	:root[privatebrowsingmode="temporary"] .tab-background[selected] {
+		background-color: var(--whitesur-translucent-tab-active) !important;
+	}
+
+	.tab-background:not([selected]):-moz-window-inactive,
+	:root[privatebrowsingmode="temporary"] .tab-background:not([selected]):-moz-window-inactive {
+		background-color: var(--whitesur-translucent-inactive-tab) !important;
+	}
+
+	.tab-background[selected]:-moz-window-inactive,
+	:root[privatebrowsingmode="temporary"] .tab-background[selected]:-moz-window-inactive {
+		background-color: var(--whitesur-translucent-inactive-tab-active) !important;
+	}
+
+	#TabsToolbar .toolbarbutton-1:not(:hover),
+	:root[privatebrowsingmode="temporary"] #TabsToolbar .toolbarbutton-1:not(:hover) {
+		background: var(--whitesur-translucent-tab) !important;
+		background-color: var(--whitesur-translucent-tab) !important;
+	}
+
+	#TabsToolbar .toolbarbutton-1:not(:hover):-moz-window-inactive,
+	:root[privatebrowsingmode="temporary"] #TabsToolbar .toolbarbutton-1:not(:hover):-moz-window-inactive {
+		background: var(--whitesur-translucent-inactive-tab) !important;
+		background-color: var(--whitesur-translucent-inactive-tab) !important;
+	}
+
+	/* Translucent URL bar (clear outer #urlbar fill so the inner container shows) */
+	#urlbar:not([breakout-extend]) {
+		background: transparent !important;
+		background-color: transparent !important;
+	}
+
+	#urlbar:not([breakout-extend]) .urlbar-input-container,
+	:root[privatebrowsingmode="temporary"] #urlbar:not([breakout-extend]) .urlbar-input-container {
+		background: var(--whitesur-translucent-urlbar) !important;
+		background-color: var(--whitesur-translucent-urlbar) !important;
+	}
+
+	#urlbar:not([breakout-extend]) .urlbar-input-container:-moz-window-inactive,
+	:root[privatebrowsingmode="temporary"] #urlbar:not([breakout-extend]) .urlbar-input-container:-moz-window-inactive {
+		background: var(--whitesur-translucent-inactive-urlbar) !important;
+		background-color: var(--whitesur-translucent-inactive-urlbar) !important;
+	}
+
+	/* Translucent sidebar and find bar */
+	#sidebar-box,
+	#sidebar,
+	sidebar-main {
+		--sidebar-background-color: var(--whitesur-translucent-sidebar) !important;
+		background-color: var(--whitesur-translucent-sidebar) !important;
+	}
+
+	sidebar-main:-moz-window-inactive {
+		background: var(--whitesur-translucent-inactive-sidebar) !important;
+		background-color: var(--whitesur-translucent-inactive-sidebar) !important;
+	}
+
+	findbar,
+	:root[privatebrowsingmode="temporary"] findbar {
+		background: var(--whitesur-translucent-findbar) !important;
+		backdrop-filter: blur(18px) !important;
+	}
+
+	findbar:-moz-window-inactive,
+	:root[privatebrowsingmode="temporary"] findbar:-moz-window-inactive {
+		background: var(--whitesur-translucent-inactive-findbar) !important;
+		backdrop-filter: blur(18px) !important;
+	}
+}

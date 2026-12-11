@@ -57,19 +57,47 @@ if [ "$TABSWAP" = true ] ; then
       copy_to_profiles "${REPO_DIR}/custom/tabs-swapclose.css" "chrome/WhiteSur/custom"
   echo "Tab close position swapped"
 fi
-# If LeftHandSide Window close button is wanted
+# If right-hand-side window close buttons are wanted
 if [ "$WINDOWSWAP" = true ] ; then
   cd "${REPO_DIR}"
-	echo "Enabling Tab close button on Left hand side"
+	echo "Moving window buttons to the right hand side"
       copy_to_profiles "${REPO_DIR}/custom/windows-swapclose.css" "chrome/WhiteSur/custom"
   echo "Window CSD swapped"
+fi
+# If native Windows window buttons are wanted instead of macOS traffic lights (-N)
+if [ "$WINDOWSNATIVE" = true ] ; then
+  cd "${REPO_DIR}"
+	echo "Enabling native Windows window controls"
+      copy_to_profiles "${REPO_DIR}/custom/windows-native-buttons.css" "chrome/WhiteSur/custom"
+  echo "Native Windows window controls configured"
 fi
 # if compact tabs are wanted
 if [ "$COMPACTTAB" = true ] ; then
   cd "${REPO_DIR}"
-  echo "Enabling Tab close button on Left hand side"
+  echo "Enabling compact tabs"
       copy_to_profiles "${REPO_DIR}/custom/compact-tabs.css" "chrome/WhiteSur/custom"
   echo "Tabs are compact"
+fi
+# If rounded Safari-15-style tabs are wanted (-R)
+if [ "$ROUNDEDTABS" = true ] ; then
+  cd "${REPO_DIR}"
+  echo "Enabling rounded tabs"
+      copy_to_profiles "${REPO_DIR}/custom/rounded-tabs.css" "chrome/WhiteSur/custom"
+  echo "Rounded tabs configured"
+fi
+# If favicon-only overflow tabs are wanted (-F)
+if [ "$FAVICONOVERFLOW" = true ] ; then
+  cd "${REPO_DIR}"
+  echo "Enabling favicon-only tabs on overflow"
+      copy_to_profiles "${REPO_DIR}/custom/favicon-only-overflow.css" "chrome/WhiteSur/custom"
+  echo "Favicon-only overflow tabs configured"
+fi
+# If translucent / vibrancy chrome is wanted (-T)
+if [ "$TRANSLUCENT" = true ] ; then
+  cd "${REPO_DIR}"
+  echo "Enabling translucent chrome effect"
+      copy_to_profiles "${REPO_DIR}/custom/translucent.css" "chrome/WhiteSur/custom"
+  echo "Translucent chrome configured"
 fi
 # if no animation on URL bar is desired
 if [ "$URLBAR" = true ] ; then

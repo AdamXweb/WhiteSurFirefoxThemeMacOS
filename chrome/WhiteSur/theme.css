@@ -33,7 +33,10 @@
 @import "custom/noidentity.css";
 @import "custom/standard-urlbar.css";
 @import "custom/windows-swapclose.css";
+@import "custom/windows-native-buttons.css";
 @import "custom/compact-tabs.css";
+@import "custom/rounded-tabs.css";
+@import "custom/favicon-only-overflow.css";
 @import "custom/highlight-tab.css";
 /* Colour themes (-t flag installs exactly one of these) */
 @import "custom/theme-dracula.css";
@@ -60,6 +63,12 @@
 /* After every palette: it derives the unfocused window's colours from the
  * palette's focused ones, so it has to come later than they do. */
 @import "parts/inactive-window.css";
+
+/* Translucent / vibrancy mode (-T): after palettes and inactive-window so it
+ * mixes from focused, unfocused, and private surfaces, and before contrast
+ * mode so -i and prefers-contrast: more still force surfaces back to opaque. */
+@import "custom/translucent.css";
+
 /* Increase contrast. Last, so it can override the palette that was just
  * loaded: automatic under the OS setting, and unconditional when install.sh -i
  * copied the opt-in sheet into the profile. */

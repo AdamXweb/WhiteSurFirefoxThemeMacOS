@@ -8,11 +8,15 @@ readonly REPO_DIR="$(pwd)"
 source "${REPO_DIR}/lib-install.sh"
 
 # Get options.
-while getopts 'c,w,p,u,n,v,e,s,r,a,f:lt:i' flag; do
+while getopts 'c,w,N,p,R,F,T,u,n,v,e,s,r,a,f:lt:i' flag; do
 	case "${flag}" in
         c ) TABSWAP=true;;
         w ) WINDOWSWAP=true;;
+        N ) WINDOWSNATIVE=true;;
         p ) COMPACTTAB=true;;
+        R ) ROUNDEDTABS=true;;
+        F ) FAVICONOVERFLOW=true;;
+        T ) TRANSLUCENT=true;;
         t ) COLOURTHEME="${OPTARG}";;
         i ) CONTRAST=true;;
         a ) HIGHLIGHTTAB=true;;

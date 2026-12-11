@@ -84,24 +84,46 @@ A script has been added to streamline the installation process.\
 Open terminal in the directory of the repo, and run `bash install.sh`\
 Follow the prompts
 
+### With PowerShell (Windows)
+
+Download or clone the repo, open PowerShell in the repo folder, and run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+Use the readable PowerShell switch names shown in parentheses below, e.g.:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Theme github-dark -RoundedTabs -FaviconOverflow -WindowsNativeButtons
+```
+
+> **Note:** PowerShell parameters are case-insensitive, so `-N`, `-R`, `-F`, and `-T` have **no single-letter PowerShell aliases** (`-R` runs `-Remove`, `-N` runs `-NoIdentity`, `-F` runs `-ProfilePath`, and `-T` runs `-Theme`). Always use the full switch names in PowerShell.
+
+Pass `-Remove` to uninstall, `-ProfilePath <path>` to target a custom profiles directory, or `-Yes` to skip the confirmation prompt.
+
 ### Installation flags
 
 The script supports the following flags
-- `-c` Left hand side tab close button
-- `-w` Left hand side window close button
-- `-p` Makes tabs height compact like current Safari
-- `-f` To specify the default firefox folder (it will try to find the profile folder to place the theme within)
+- `-c` Left hand side tab close button (`-TabSwap`)
+- `-w` Right hand side window buttons in Min/Max/Close order (`-WindowSwap`)
+- `-N` Keep native Windows minimize/maximize/close buttons instead of macOS traffic lights (`-WindowsNativeButtons`)
+- `-p` Makes tabs height compact like current Safari (`-CompactTabs`)
+- `-R` Rounded, slimmer Safari-15-style tabs (`-RoundedTabs`)
+- `-F` Show only favicons on unselected tabs when the tab bar overflows, like Safari (`-FaviconOverflow`)
+- `-T` Translucent / macOS vibrancy effect on toolbars, tabs, sidebar and popups (`-Translucent`)
+- `-f` To specify the default firefox folder (it will try to find the profile folder to place the theme within) (`-ProfilePath`)
 - `-l` Default location of most Linux installations
 - The script installs to ESR profiles (`*.default-esr`) as well as release ones
-- `-u` Remove the animation on URL bar to be clickable throughout
-- `-n` Removes the identity colour from tabs
-- `-v` Re-enables the tabview button
-- `-e` Hides the extension button
-- `-s` Single tab view (Tabs hidden when only one tab)
-- `-t <name>` Colour theme (see Colour themes below)
-- `-i` Increase contrast (see Colour themes below)
-- `-a` Highlight the selected tab (see Colour themes below)
-- `-r` Remove the theme
+- `-u` Remove the animation on URL bar to be clickable throughout (`-StandardUrlbar`)
+- `-n` Removes the identity colour from tabs (`-NoIdentity`)
+- `-v` Re-enables the tabview button (`-EnableTabView`)
+- `-e` Hides the extension button (`-HideExtension`)
+- `-s` Single tab view (Tabs hidden when only one tab) (`-SingleTabHidden`)
+- `-t <name>` Colour theme (see Colour themes below) (`-Theme <name>`)
+- `-i` Increase contrast (see Colour themes below) (`-IncreaseContrast`)
+- `-a` Highlight the selected tab (see Colour themes below) (`-HighlightTab`)
+- `-r` Remove the theme (`-Remove`)
 
 e.g. To install with script, with the tab close button left hand side: `bash install.sh -c` 
 
