@@ -6,7 +6,7 @@ source "${REPO_DIR}/lib-core.sh"
 
 # Files/dirs this theme writes into a profile's chrome/ directory. Only these
 # may be deleted -- anything else in chrome/ belongs to the user.
-FIREFOX_THEME_PATHS=("WhiteSur" "userChrome.css" "userContent.css")
+FIREFOX_THEME_PATHS=("WhiteSur" "Monterey" "userChrome.css" "userContent.css")
 
 # Copy a file or directory into (a subdir of) every matched profile. A bare
 # cp with the unquoted glob treats the LAST match as the destination, so with
@@ -50,6 +50,18 @@ install_firefox_theme() {
 
 config_firefox() {
     copy_to_profiles "${REPO_DIR}/configuration" ""
+# If the Monterey variant (one-line compact layout) is wanted.
+# Note: the WhiteSur-specific custom flags (-c -w -p -u -n -v -e -s) only
+# restyle chrome/WhiteSur and have no effect on the Monterey variant yet.
+if [ "$MONTEREY" = true ] ; then
+	echo "Switching userChrome.css to the Monterey variant"
+	for d in "${FIREFOX_DIR_HOME}/"${PROFILE_GLOB}; do
+		[[ -f "${d}/chrome/userChrome.css" ]] || continue
+		sed -i.bak 's|WhiteSur/theme.css|Monterey/theme.css|' "${d}/chrome/userChrome.css"
+		rm -f "${d}/chrome/userChrome.css.bak"
+	done
+  echo "Monterey variant enabled"
+fi
 # If LeftHandSide Tab close button is wanted
 if [ "$TABSWAP" = true ] ; then
   cd "${REPO_DIR}"
@@ -140,11 +152,13 @@ if [ -n "$COLOURTHEME" ] ; then
   cd "${REPO_DIR}"
   if [ -f "${REPO_DIR}/custom/theme-${COLOURTHEME}.css" ] ; then
 	echo "Enabling ${COLOURTHEME} colour theme"
-      for layout_dir in "${FIREFOX_DIR_HOME}/"${PROFILE_GLOB}"/chrome/WhiteSur/custom" \
-                        "${FIREFOX_DIR_HOME}/"${PROFILE_GLOB}"/chrome/Monterey/custom"; do
-        [ -d "$(dirname "${layout_dir}")" ] || continue
-        mkdir -p "${layout_dir}"
-        cp -rf "${REPO_DIR}/custom/theme-${COLOURTHEME}.css"                "${layout_dir}"
+      for d in "${FIREFOX_DIR_HOME}/"${PROFILE_GLOB}; do
+        [ -d "${d}" ] || continue
+        for layout in WhiteSur Monterey; do
+          [ -d "${d}/chrome/${layout}" ] || continue
+          mkdir -p "${d}/chrome/${layout}/custom"
+          cp -rf "${REPO_DIR}/custom/theme-${COLOURTHEME}.css" "${d}/chrome/${layout}/custom"
+        done
       done
   echo "${COLOURTHEME} colour theme configured"
   else
@@ -163,11 +177,13 @@ fi
 if [ "$CONTRAST" = true ] ; then
   cd "${REPO_DIR}"
 	echo "Enabling increased contrast"
-      for layout_dir in "${FIREFOX_DIR_HOME}/"${PROFILE_GLOB}"/chrome/WhiteSur/custom" \
-                        "${FIREFOX_DIR_HOME}/"${PROFILE_GLOB}"/chrome/Monterey/custom"; do
-        [ -d "$(dirname "${layout_dir}")" ] || continue
-        mkdir -p "${layout_dir}"
-        cp -rf "${REPO_DIR}/custom/increase-contrast.css"                  "${layout_dir}"
+      for d in "${FIREFOX_DIR_HOME}/"${PROFILE_GLOB}; do
+        [ -d "${d}" ] || continue
+        for layout in WhiteSur Monterey; do
+          [ -d "${d}/chrome/${layout}" ] || continue
+          mkdir -p "${d}/chrome/${layout}/custom"
+          cp -rf "${REPO_DIR}/custom/increase-contrast.css" "${d}/chrome/${layout}/custom"
+        done
       done
   echo "Increased contrast configured"
 fi
@@ -178,11 +194,13 @@ fi
 if [ "$HIGHLIGHTTAB" = true ] ; then
   cd "${REPO_DIR}"
 	echo "Enabling highlighted selected tab"
-      for layout_dir in "${FIREFOX_DIR_HOME}/"${PROFILE_GLOB}"/chrome/WhiteSur/custom" \
-                        "${FIREFOX_DIR_HOME}/"${PROFILE_GLOB}"/chrome/Monterey/custom"; do
-        [ -d "$(dirname "${layout_dir}")" ] || continue
-        mkdir -p "${layout_dir}"
-        cp -rf "${REPO_DIR}/custom/highlight-tab.css"                      "${layout_dir}"
+      for d in "${FIREFOX_DIR_HOME}/"${PROFILE_GLOB}; do
+        [ -d "${d}" ] || continue
+        for layout in WhiteSur Monterey; do
+          [ -d "${d}/chrome/${layout}" ] || continue
+          mkdir -p "${d}/chrome/${layout}/custom"
+          cp -rf "${REPO_DIR}/custom/highlight-tab.css" "${d}/chrome/${layout}/custom"
+        done
       done
   echo "Highlighted selected tab configured"
 fi

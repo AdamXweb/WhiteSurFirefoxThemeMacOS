@@ -123,6 +123,7 @@ The script supports the following flags
 - `-t <name>` Colour theme (see Colour themes below) (`-Theme <name>`)
 - `-i` Increase contrast (see Colour themes below) (`-IncreaseContrast`)
 - `-a` Highlight the selected tab (see Colour themes below) (`-HighlightTab`)
+- `-m` Install the Monterey variant (one-line compact layout, tabs beside the URL bar) (`-Monterey`). Composes with `-t`, `-i`, and `-a`; WhiteSur-specific layout flags (`-c`, `-w`, `-N`, `-p`, `-R`, `-F`, `-T`, `-u`, `-n`, `-v`, `-e`, `-s`) apply to WhiteSur only
 - `-r` Remove the theme (`-Remove`)
 
 e.g. To install with script, with the tab close button left hand side: `bash install.sh -c` 

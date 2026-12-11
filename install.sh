@@ -3,14 +3,16 @@ LHSCLOSE=false
 URLBAR=false
 REMOVE=false
 NOLINE=false
+MONTEREY=false
 readonly REPO_DIR="$(pwd)"
 # readonly REPO_DIR="$(dirname "$(readlink "${0}")")"
 source "${REPO_DIR}/lib-install.sh"
 
 # Get options.
-while getopts 'c,w,N,p,R,F,T,u,n,v,e,s,r,a,f:lt:i' flag; do
+while getopts 'c,w,N,p,R,F,T,u,n,v,e,s,m,r,a,f:lt:i' flag; do
 	case "${flag}" in
         c ) TABSWAP=true;;
+        m ) MONTEREY=true;;
         w ) WINDOWSWAP=true;;
         N ) WINDOWSNATIVE=true;;
         p ) COMPACTTAB=true;;

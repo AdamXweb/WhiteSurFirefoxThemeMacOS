@@ -140,6 +140,7 @@
 	 * extreme this palette moves text toward. Derived from
 	 * --gnome-toolbar-color above. */
 	--whitesur-ink: #e7e0d0;
+	--monterey-icon-filter: invert(88%) brightness(115%);
 	--whitesur-color-scheme: dark;
 }
 
