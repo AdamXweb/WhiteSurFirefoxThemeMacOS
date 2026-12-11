@@ -31,32 +31,35 @@
  * Swap 4/3 for 3/4/5 if you customize the number of buttons on your toolbar. */
 @import "left_header_button_4.css";
 @import "right_header_button_3.css";
-@import "custom/highlight-tab.css";
+/* Shared optional sheets live in chrome/WhiteSur/custom/ so both WhiteSur and
+ * Monterey (and fxcss's single-destination variant lookup) read from the same
+ * folder without duplicating or hijacking installs. */
+@import "../WhiteSur/custom/highlight-tab.css";
 /* Colour themes (-t flag installs exactly one; the palette sheets redefine
  * the shared --gnome-* variables, so they restyle Monterey the same way
  * they restyle WhiteSur). Imports of files not installed are inert. */
-@import "custom/theme-dracula.css";
-@import "custom/theme-catppuccin-latte.css";
-@import "custom/theme-catppuccin-frappe.css";
-@import "custom/theme-catppuccin-macchiato.css";
-@import "custom/theme-catppuccin-mocha.css";
-@import "custom/theme-nord.css";
-@import "custom/theme-gruvbox-dark.css";
-@import "custom/theme-gruvbox-light.css";
-@import "custom/theme-solarized-dark.css";
-@import "custom/theme-solarized-light.css";
-@import "custom/theme-tokyonight.css";
-@import "custom/theme-material-ocean.css";
-@import "custom/theme-material-palenight.css";
-@import "custom/theme-one-dark.css";
-@import "custom/theme-rose-pine.css";
-@import "custom/theme-everforest-dark.css";
-@import "custom/theme-ayu-mirage.css";
-@import "custom/theme-night-owl.css";
-@import "custom/theme-github-dark.css";
-@import "custom/theme-monokai-pro.css";
+@import "../WhiteSur/custom/theme-dracula.css";
+@import "../WhiteSur/custom/theme-catppuccin-latte.css";
+@import "../WhiteSur/custom/theme-catppuccin-frappe.css";
+@import "../WhiteSur/custom/theme-catppuccin-macchiato.css";
+@import "../WhiteSur/custom/theme-catppuccin-mocha.css";
+@import "../WhiteSur/custom/theme-nord.css";
+@import "../WhiteSur/custom/theme-gruvbox-dark.css";
+@import "../WhiteSur/custom/theme-gruvbox-light.css";
+@import "../WhiteSur/custom/theme-solarized-dark.css";
+@import "../WhiteSur/custom/theme-solarized-light.css";
+@import "../WhiteSur/custom/theme-tokyonight.css";
+@import "../WhiteSur/custom/theme-material-ocean.css";
+@import "../WhiteSur/custom/theme-material-palenight.css";
+@import "../WhiteSur/custom/theme-one-dark.css";
+@import "../WhiteSur/custom/theme-rose-pine.css";
+@import "../WhiteSur/custom/theme-everforest-dark.css";
+@import "../WhiteSur/custom/theme-ayu-mirage.css";
+@import "../WhiteSur/custom/theme-night-owl.css";
+@import "../WhiteSur/custom/theme-github-dark.css";
+@import "../WhiteSur/custom/theme-monokai-pro.css";
 @import "parts/contrast.css";
-@import "custom/increase-contrast.css";
+@import "../WhiteSur/custom/increase-contrast.css";
 @namespace xul "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
 
 /* Set theme version text in customization panel */

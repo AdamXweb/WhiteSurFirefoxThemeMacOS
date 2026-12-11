@@ -11,4 +11,4 @@
  * because the OS is already substituting its own palette there, and layering
  * this on top would fight it. */
 
-@import "contrast-rules.css" (prefers-contrast: more) and (forced-colors: none);
+@import "../../WhiteSur/parts/contrast-rules.css" (prefers-contrast: more) and (forced-colors: none);
