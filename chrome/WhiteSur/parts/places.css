@@ -188,3 +188,43 @@ sidebar-main {
 		border-color: var(--gnome-focused-urlbar-border-color) !important;
 	}
 }
+
+/* Revamped sidebar HTML documents (History, Synced Tabs, etc.).
+ * These load in #sidebar with meta color-scheme="light dark" and paint their
+ * own controls from design-system tokens, so without this a dark palette on a
+ * light OS gets a bright white search box and dark headings, and the History
+ * import promo keeps Firefox's Nova violet card. */
+@-moz-document url-prefix("chrome://browser/content/sidebar/") {
+	:root {
+		color-scheme: var(--whitesur-color-scheme) !important;
+		--background-color-canvas: var(--gnome-sidebar-background) !important;
+		--background-color-box: var(--gnome-popover-background) !important;
+		--text-color: var(--gnome-sidebar-color) !important;
+		--text-color-deemphasized: color-mix(in srgb, var(--gnome-sidebar-color) 70%, transparent) !important;
+		--border-color: var(--gnome-popover-border-color) !important;
+		--input-background-color: var(--gnome-urlbar-background) !important;
+		--input-border-color: var(--gnome-popover-border-color) !important;
+		--color-accent-primary: var(--theme-primary-color) !important;
+		--color-accent-primary-hover: var(--theme-primary-color-hover) !important;
+		--color-accent-primary-active: var(--theme-primary-color-hover) !important;
+		--button-background-color-primary: var(--theme-primary-color) !important;
+		--button-background-color-primary-hover: var(--theme-primary-color-hover) !important;
+		--button-background-color-primary-active: var(--theme-primary-color-hover) !important;
+		--button-text-color-primary: var(--theme-alt-color) !important;
+		--button-text-color-primary-hover: var(--theme-alt-color) !important;
+		--button-text-color-primary-active: var(--theme-alt-color) !important;
+		/* Neutralize the vibrant promo card (.import-history-promo). In
+		 * moz-promo.tokens.css, --color-violet-0 is the light-mode background
+		 * before Nova and the dark-mode text colour everywhere, so light-dark()
+		 * resolves to the right role under the palette's own color-scheme. */
+		--color-violet-0: light-dark(var(--gnome-popover-button-hover-background), var(--gnome-sidebar-color)) !important;
+		--color-violet-30: var(--gnome-popover-border-color) !important;
+		--color-violet-80: var(--gnome-sidebar-color) !important;
+		--color-violet-90: var(--gnome-popover-button-hover-background) !important;
+		--color-violet-desaturated-10: var(--gnome-popover-button-hover-background) !important;
+		--color-violet-desaturated-70: var(--gnome-popover-button-hover-background) !important;
+		--promo-background-color-vibrant: var(--gnome-popover-button-hover-background) !important;
+		--promo-message-text-color-vibrant: var(--gnome-sidebar-color) !important;
+		--promo-border-color-vibrant: var(--gnome-popover-border-color) !important;
+	}
+}

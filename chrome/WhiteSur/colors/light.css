@@ -146,4 +146,5 @@
 	 * extreme this palette moves text toward. Derived from
 	 * --gnome-toolbar-color above. */
 	--whitesur-ink: #191d1e;
+	--whitesur-color-scheme: light;
 }

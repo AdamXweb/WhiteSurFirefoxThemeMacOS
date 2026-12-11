@@ -140,6 +140,7 @@
 	 * extreme this palette moves text toward. Derived from
 	 * --gnome-toolbar-color above. */
 	--whitesur-ink: #f6ffff;
+	--whitesur-color-scheme: dark;
 }
 
 /* WhiteSur dims and fully desaturates the idle URL bar

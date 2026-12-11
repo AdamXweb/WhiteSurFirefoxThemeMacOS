@@ -153,5 +153,6 @@
 		 * extreme this palette moves text toward. Derived from
 		 * --gnome-toolbar-color above. */
 		--whitesur-ink: #ffffff;
+		--whitesur-color-scheme: dark;
 	}
 }

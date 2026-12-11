@@ -27,6 +27,7 @@
 
 @-moz-document url-prefix("about:") {
 	:root {
+		color-scheme: var(--whitesur-color-scheme) !important;
 		/* Page background, and the surfaces drawn on top of it: group boxes,
 		 * moz-card (--card-background-color falls back to
 		 * --background-color-box), the about:addons list, the search box at the
@@ -73,9 +74,9 @@
 		--button-border-color: var(--gnome-button-active-background-alt-border) !important;
 
 		/* Links */
-		--link-color: var(--theme-primary-color) !important;
-		--link-color-hover: var(--theme-primary-color-hover) !important;
-		--link-color-visited: var(--theme-primary-color) !important;
+		--link-color: color-mix(in srgb, var(--theme-primary-color) 55%, var(--whitesur-ink)) !important;
+		--link-color-hover: color-mix(in srgb, var(--theme-primary-color-hover) 55%, var(--whitesur-ink)) !important;
+		--link-color-visited: color-mix(in srgb, var(--theme-primary-color) 55%, var(--whitesur-ink)) !important;
 
 		/* about:newtab and Firefox View. Most of the page already follows the
 		 * tokens above (--newtab-text-primary-color is var(--text-color), the
@@ -131,7 +132,7 @@
 		--page-nav-button-text-color: currentColor !important;
 		--page-nav-button-text-color-hover: currentColor !important;
 		--page-nav-button-text-color-active: currentColor !important;
-		--page-nav-button-text-color-selected: var(--color-accent-primary) !important;
+		--page-nav-button-text-color-selected: var(--link-color) !important;
 		/* The keyboard focus ring, which the palettes switch off and increase
 		 * contrast brings back: inside the row, not 2px outside it. */
 		--page-nav-focus-outline-offset: var(--focus-outline-inset) !important;

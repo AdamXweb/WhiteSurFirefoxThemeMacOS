@@ -16,6 +16,9 @@
  * also has to reach the Library and about:downloads; this is the root token
  * everything else reads. */
 :root {
+	color-scheme: var(--whitesur-color-scheme) !important;
+	--toolbar-color-scheme: var(--whitesur-color-scheme) !important;
+	--toolbar-text-color: var(--gnome-toolbar-color) !important;
 	--toolbarbutton-icon-fill-attention: var(--theme-primary-color) !important;
 
 	/* Links in the chrome window. Found with the Browser Toolbox's own engine
@@ -25,12 +28,14 @@
 	 * at view-proton.css:849 -- not by any accent token, which is why setting
 	 * those changed nothing. --link-color defaults to --color-blue-60, measured
 	 * 2.3:1 against a dark palette's result row. The same token colours
-	 * "Manage bookmarks..." on the empty bookmarks toolbar.
+	 * "Manage bookmarks..." on the empty bookmarks toolbar and links in the
+	 * customise footer.
 	 *
-	 * parts/panels.css already sets this inside panels and parts/in-content.css
-	 * for about: pages; this is the window itself, so all three agree. */
-	--link-color: var(--theme-primary-color) !important;
-	--link-color-hover: var(--theme-primary-color-hover) !important;
+	 * Mixed 55% toward --whitesur-ink so dark palettes keep >= 4.5:1 contrast
+	 * (matching parts/headerbar-urlbar.css, parts/panels.css and
+	 * parts/in-content.css). */
+	--link-color: color-mix(in srgb, var(--theme-primary-color) 55%, var(--whitesur-ink)) !important;
+	--link-color-hover: color-mix(in srgb, var(--theme-primary-color-hover) 55%, var(--whitesur-ink)) !important;
 
 	/* Firefox's colour for toolbar icons. parts/icons.css paints
 	 * .toolbarbutton-icon itself, but a few icons read this token instead: the

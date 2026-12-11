@@ -119,8 +119,8 @@ panel[type="arrow"]:not(.tooltip-xul-wrapper) {
 	--button-text-color-primary: var(--theme-alt-color) !important;
 	--button-text-color-primary-hover: var(--theme-alt-color) !important;
 	--button-text-color-primary-active: var(--theme-alt-color) !important;
-	--link-color: var(--theme-primary-color) !important;
-	--link-color-hover: var(--theme-primary-color-hover) !important;
+	--link-color: color-mix(in srgb, var(--theme-primary-color) 55%, var(--whitesur-ink)) !important;
+	--link-color-hover: color-mix(in srgb, var(--theme-primary-color-hover) 55%, var(--whitesur-ink)) !important;
 }
 
 /* The same card colours for the sync promo in the app menu's History subview,
@@ -273,7 +273,9 @@ panel[type="arrow"]:not(.tooltip-xul-wrapper) {
  * in Firefox's own greys that darken on hover and press. Map the muted tokens
  * back onto the chip colours, as 155 does, so it looks the same on both. */
 .searchmode-switcher {
-	--button-border-radius: 8px !important;
+	height: 22px !important;
+	align-self: center !important;
+	--button-border-radius: 5px !important;
 	--button-background-color-muted: var(--urlbar-box-background-color) !important;
 	--button-background-color-muted-hover: var(--button-background-color-muted) !important;
 	--button-background-color-muted-active: var(--button-background-color-muted) !important;
@@ -289,7 +291,7 @@ panel[type="arrow"]:not(.tooltip-xul-wrapper) {
  * takes the same radius; square, its corners showed around the button. */
 .searchmode-switcher:hover {
 	background-color: var(--gnome-popover-button-hover-background) !important;
-	border-radius: 8px !important;
+	border-radius: 5px !important;
 }
 
 .searchmode-switcher-dropmarker,
