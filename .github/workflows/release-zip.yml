@@ -1,0 +1,58 @@
+name: Release zip
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to attach WhiteSurFirefoxThemeMacOS-master.zip to (defaults to latest release)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  attach-zip:
+    name: Build and attach WhiteSurFirefoxThemeMacOS-master.zip
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Resolve release tag
+        id: resolve
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -n "$EVENT_TAG" ]; then
+            TAG="$EVENT_TAG"
+          elif [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+          else
+            TAG="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName)"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout release tag
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.resolve.outputs.tag }}
+          persist-credentials: false
+
+      - name: Build release zip
+        run: |
+          set -euo pipefail
+          git archive --format=zip --prefix=WhiteSurFirefoxThemeMacOS-master/ HEAD -o WhiteSurFirefoxThemeMacOS-master.zip
+          unzip -t WhiteSurFirefoxThemeMacOS-master.zip >/dev/null
+          unzip -l WhiteSurFirefoxThemeMacOS-master.zip | grep -q 'WhiteSurFirefoxThemeMacOS-master/chrome/userChrome.css'
+          ls -lh WhiteSurFirefoxThemeMacOS-master.zip
+
+      - name: Upload zip to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.resolve.outputs.tag }}
+        run: |
+          gh release upload "$TAG" WhiteSurFirefoxThemeMacOS-master.zip --repo "$GITHUB_REPOSITORY" --clobber

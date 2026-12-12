@@ -1,6 +1,6 @@
 /* Keep native Windows minimize/maximize/close window controls instead of
  * macOS traffic lights (#97).
- * install.sh -N / install.ps1 -WindowsNativeButtons
+ * Install with: fxcss install AdamXweb/WhiteSurFirefoxThemeMacOS --with windows-native-buttons
  *
  * Scoped strictly to Windows: strips WhiteSur's macOS traffic-light SVGs from
  * parts/titlebutton-{light,dark}.css and explicitly restores Firefox's native

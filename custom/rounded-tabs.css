@@ -1,5 +1,5 @@
 /* Rounded, slimmer Safari-15-style tabs (#107).
- * install.sh -R / install.ps1 -RoundedTabs
+ * Install with: fxcss install AdamXweb/WhiteSurFirefoxThemeMacOS --with rounded-tabs
  *
  * Gives horizontal tabs rounded pill-like corners inset cleanly inside the
  * tab strip, with a slimmer 30px height and subtle separation instead of flat

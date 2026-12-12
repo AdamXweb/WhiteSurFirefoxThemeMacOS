@@ -1,7 +1,7 @@
 /* Increase contrast, on purpose rather than on the OS setting.
  *
- * Installed with:  bash install.sh -i
- * (and it composes with a colour theme: bash install.sh -t nord -i)
+ * Installed with:  fxcss install AdamXweb/WhiteSurFirefoxThemeMacOS --with increase-contrast
+ * (and it composes with a colour theme: --with theme-nord,increase-contrast)
  *
  * The rules live in parts/contrast-rules.css so that this sheet and the
  * automatic (prefers-contrast: more) path in parts/contrast.css stay the same
