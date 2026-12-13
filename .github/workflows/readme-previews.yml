@@ -20,7 +20,7 @@ name: README previews
 # built from the pixels that actually changed, so it needs no per-option
 # configuration and cannot drift when Firefox moves something.
 #
-# These are for looking at, not for testing -- the pass/fail check is
+# These are for looking at, not for testing -- PR visual comparisons live in
 # pr-preview.yml.
 
 # Run for all repository changes: imported CSS, images and fonts can live
@@ -38,7 +38,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  FXCSS_VERSION: 0.27.0
+  FXCSS_VERSION: 0.29.0
 
 jobs:
   render:
@@ -69,10 +69,14 @@ jobs:
       - name: Render
         run: |
           set -euo pipefail
+          rm -rf shots crops
+          # Keep crops/ present even without optional sheets so Publish's `find shots crops` succeeds.
+          mkdir -p crops
           fxcss shot --theme . --out shots --variants all
-          # Also the before/after crops: same captures, cropped to the region
-          # each stylesheet changes, which is what makes an option legible.
-          fxcss tweaks --theme . --out crops
+          # Also the before/after crops when the theme ships optional stylesheets.
+          if ls shots/variant-*.png >/dev/null 2>&1; then
+            fxcss tweaks --theme . --out crops
+          fi
 
       - name: Publish to previews branch
         run: |
