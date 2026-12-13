@@ -40,7 +40,7 @@ jobs:
         with:
           python-version: '3.14'
       - name: Install fxcss
-        run: python -m pip install --disable-pip-version-check "fxcss==0.22.0"
+        run: python -m pip install --disable-pip-version-check "fxcss==0.29.0"
       - name: Install Firefox 156.0.1 (Windows)
         if: runner.os == 'Windows'
         shell: pwsh

@@ -1,18 +1,27 @@
 name: PR preview cleanup
 
-# Deletes a pull request's preview images once it closes, so the ci-previews
-# branch only ever holds screenshots for open pull requests.
+# Deletes preview images for closed pull requests so the ci-previews branch
+# only holds screenshots for open pull requests.
 #
-# pull_request_target runs from the base branch and this job never checks out
-# or executes pull request code -- it only removes a directory keyed by the
-# pull request number.
+# Triggered on pushes to main/master (cleaning up merged PRs right away)
+# and on a weekly schedule (cleaning up PRs closed without merging). If this
+# repository uses another default branch name, add it to branches below. Avoids
+# pull_request_target, which GitHub blocks by default on public repositories.
 
 on:
-  pull_request_target:
-    types: [closed]
+  push:
+    branches: [master, main]
+  schedule:
+    - cron: '0 4 * * 0'
+  workflow_dispatch:
 
 permissions:
   contents: write
+  pull-requests: read
+
+concurrency:
+  group: ci-previews-cleanup
+  cancel-in-progress: false
 
 jobs:
   cleanup:
@@ -23,24 +32,65 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
 
-      - name: Remove preview images for this pull request
+      - name: Remove preview images for closed pull requests
         env:
-          PR: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          case "$PR" in
-            ''|*[!0-9]*) echo "unexpected PR number: $PR"; exit 1 ;;
-          esac
-          if ! git ls-remote --exit-code --heads origin ci-previews >/dev/null 2>&1; then
-            echo "no ci-previews branch; nothing to clean"; exit 0
-          fi
           git config user.name  'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git fetch origin ci-previews --depth=1
-          git checkout -B ci-previews origin/ci-previews
-          if [ ! -d "pr-${PR}" ]; then
-            echo "no previews stored for PR #${PR}"; exit 0
-          fi
-          git rm -r --quiet "pr-${PR}"
-          git commit -m "preview: clean up PR #${PR}"
-          git push origin ci-previews
+          for attempt in 1 2 3 4; do
+            rc=0
+            git ls-remote --exit-code --heads origin refs/heads/ci-previews >/dev/null || rc=$?
+            if [ "$rc" -eq 2 ]; then
+              echo "no ci-previews branch; nothing to clean"; exit 0
+            elif [ "$rc" -ne 0 ]; then
+              if [ "$attempt" -eq 4 ]; then
+                echo "failed to query origin/ci-previews (exit $rc)" >&2; exit "$rc"
+              fi
+              sleep $((attempt * 2))
+              continue
+            fi
+            # Fetch ci-previews BEFORE listing open PRs so any preview pushed
+            # for a newly opened PR cannot appear in the tree while missing
+            # from the open-PR snapshot.
+            if ! git fetch origin ci-previews --depth=1; then
+              if [ "$attempt" -eq 4 ]; then exit 1; fi
+              sleep $((attempt * 2))
+              continue
+            fi
+            git checkout -B ci-previews origin/ci-previews
+            open_prs=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls?state=open&per_page=100" --jq '.[].number')
+            removed=()
+            for dir in pr-*; do
+              [ -d "$dir" ] || continue
+              num=${dir#pr-}
+              case "$num" in
+                ''|*[!0-9]*) continue ;;
+              esac
+              case $'\n'"$open_prs"$'\n' in
+                *$'\n'"$num"$'\n'*) continue ;;
+              esac
+              # Confirm each candidate PR is closed before deleting its images
+              # (guards against offset-pagination shifts on repos with >100 open PRs).
+              pr_state=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${num}" --jq '.state')
+              if [ "$pr_state" != "closed" ]; then
+                continue
+              fi
+              git rm -r --quiet "$dir"
+              removed+=("#${num}")
+            done
+            if [ "${#removed[@]}" -eq 0 ]; then
+              echo "no closed PR previews to clean"
+              exit 0
+            fi
+            git commit -m "preview: clean up closed PRs (${removed[*]})"
+            if git push origin ci-previews; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 4 ]; then
+              echo "failed to push ci-previews cleanup after 4 attempts" >&2
+              exit 1
+            fi
+            sleep $((attempt * 2))
+          done

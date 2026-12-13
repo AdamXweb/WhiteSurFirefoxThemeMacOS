@@ -1,6 +1,6 @@
 """Exercise the optional single-tab sheet in real, disposable Firefox profiles.
 
-Requires fxcss==0.22.0 and a visible Firefox (FIREFOX_BIN can select its binary).
+Requires fxcss==0.29.0 and a visible Firefox (FIREFOX_BIN can select its binary).
 Run: python tests/single_tab_hidden.py --out single-tab-results
 """
 

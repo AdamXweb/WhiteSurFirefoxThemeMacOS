@@ -1,8 +1,8 @@
 name: PR preview publish
 
 # Second half of the PR preview. pr-preview.yml runs the pull request's code
-# with no permissions and no secrets; this workflow holds the write access and
-# never runs any code from the pull request.
+# with read-only contents permission and no secrets; this workflow holds the
+# write access and never runs any code from the pull request.
 #
 # Everything arriving in the artifact is treated as untrusted input:
 #   * the PR number is checked against the triggering run's head SHA, so a
@@ -27,6 +27,11 @@ on:
 permissions:
   contents: write
   pull-requests: write
+
+concurrency:
+  group: ci-previews
+  cancel-in-progress: false
+  queue: max
 
 jobs:
   publish:
@@ -126,10 +131,10 @@ jobs:
 
             // Standard views are enumerated; variants use a bounded slug grammar.
             // No repository code or free-form artifact text is executed or published.
-            const NAME = /^(?:(?:light|dark)-(?:01-window|02-urlbar|03-findbar|04-dialog|05-toolbar-hover|06-search-engine|07-search-menu|08-app-menu|09-extensions-panel|10-account-panel|11-settings)|extra-(?:04-audio|05-muted|06-containers|07-many-tabs|08-private|09-compact|10-sidebar-bookmarks|11-sidebar-history|12-rtl|13-customize|14-vertical-tabs|15-toolbar)|variant-[a-z0-9][a-z0-9+-]{0,159})\.png$/;
+            const NAME = /^(?:(?:light|dark)-(?:01-window|02-urlbar|03-findbar|04-dialog|05-toolbar-hover|06-search-engine|07-search-menu|08-app-menu|09-extensions-panel|10-account-panel|11-settings|12-unfocused|13-urlbar-results|14-addons)|extra-(?:04-audio|05-muted|06-containers|07-many-tabs|08-private|09-compact|10-sidebar-bookmarks|11-sidebar-history|12-rtl|13-customize|14-vertical-tabs|15-toolbar|16-sidebar-bookmarks-dark|17-sidebar-history-dark|18-customize-dark|19-vertical-tabs-dark)|variant-[a-z0-9][a-z0-9+-]{0,159})\.png$/;
             // One picture per distinct change, drawn by `fxcss compare`.
             const CHANGE = /^change-[0-9]{2,3}\.png$/;
-            const VIEWS = {"scheme:01-window":["Browser window","Window"],"scheme:02-urlbar":["Address bar focused","Address bar"],"scheme:03-findbar":["Find bar","Find bar"],"scheme:04-dialog":["Modal dialog","Dialogs"],"scheme:05-toolbar-hover":["Toolbar buttons hovered","Toolbars"],"scheme:06-search-engine":["Search engine button","Address bar"],"scheme:07-search-menu":["Search engine menu","Address bar"],"scheme:08-app-menu":["App menu","Panels"],"scheme:09-extensions-panel":["Extensions panel","Panels"],"scheme:10-account-panel":["Account panel","Panels"],"scheme:11-settings":["Settings","Settings"],"extra:04-audio":["Tab playing audio","Tabs"],"extra:05-muted":["Tab muted","Tabs"],"extra:06-containers":["Container tabs","Tabs"],"extra:07-many-tabs":["Tab strip overflowing","Tabs"],"extra:08-private":["Private window","Window"],"extra:09-compact":["Compact density","Window"],"extra:10-sidebar-bookmarks":["Bookmarks sidebar","Sidebar"],"extra:11-sidebar-history":["History sidebar","Sidebar"],"extra:12-rtl":["Right-to-left UI","Window"],"extra:13-customize":["Customize mode","Toolbars"],"extra:14-vertical-tabs":["Vertical tabs","Tabs"],"extra:15-toolbar":["Custom toolbar","Toolbars"]};
+            const VIEWS = {"scheme:01-window":["Browser window","Window"],"scheme:02-urlbar":["Address bar focused","Address bar"],"scheme:03-findbar":["Find bar","Find bar"],"scheme:04-dialog":["Modal dialog","Dialogs"],"scheme:05-toolbar-hover":["Toolbar buttons hovered","Toolbars"],"scheme:06-search-engine":["Search engine button","Address bar"],"scheme:07-search-menu":["Search engine menu","Address bar"],"scheme:08-app-menu":["App menu","Panels"],"scheme:09-extensions-panel":["Extensions panel","Panels"],"scheme:10-account-panel":["Account panel","Panels"],"scheme:11-settings":["Settings","Settings"],"scheme:12-unfocused":["Unfocused window","Window"],"scheme:13-urlbar-results":["Address bar results","Address bar"],"scheme:14-addons":["Add-ons Manager","Settings"],"extra:04-audio":["Tab playing audio","Tabs"],"extra:05-muted":["Tab muted","Tabs"],"extra:06-containers":["Container tabs","Tabs"],"extra:07-many-tabs":["Tab strip overflowing","Tabs"],"extra:08-private":["Private window","Window"],"extra:09-compact":["Compact density","Window"],"extra:10-sidebar-bookmarks":["Bookmarks sidebar","Sidebar"],"extra:11-sidebar-history":["History sidebar","Sidebar"],"extra:12-rtl":["Right-to-left UI","Window"],"extra:13-customize":["Customize mode","Toolbars"],"extra:14-vertical-tabs":["Vertical tabs","Tabs"],"extra:15-toolbar":["Custom toolbar","Toolbars"],"extra:16-sidebar-bookmarks-dark":["Bookmarks sidebar (dark)","Sidebar"],"extra:17-sidebar-history-dark":["History sidebar (dark)","Sidebar"],"extra:18-customize-dark":["Customize mode (dark)","Toolbars"],"extra:19-vertical-tabs-dark":["Vertical tabs (dark)","Tabs"]};
             const CATEGORIES = ["Window", "Tabs", "Toolbars", "Address bar", "Find bar", "Sidebar", "Content", "Dialogs", "Panels", "Settings", "Optional stylesheets"];
             const categoryOf = name => {
               const [mode, ...rest] = name.replace(/\.png$/, '').split('-');
@@ -326,30 +331,59 @@ jobs:
           fi
           git config user.name  'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git fetch origin ci-previews --depth=1 || true
-          if git rev-parse --verify origin/ci-previews >/dev/null 2>&1; then
-            git checkout -B ci-previews origin/ci-previews
-          else
-            git checkout --orphan ci-previews
-            git rm -rf --cached . >/dev/null 2>&1 || true
-            find . -maxdepth 1 -mindepth 1 \
-              ! -name .git ! -name staged ! -name artifacts -exec rm -rf {} +
-            printf '%s\n' \
-              '# CI preview images' '' \
-              'Screenshots posted by the PR preview workflow. Safe to delete;' \
-              'they are regenerated on the next run.' > README.md
-          fi
-          # Keep only the newest set per PR so this branch cannot grow forever.
-          rm -rf "pr-${PR}"
-          mkdir -p "pr-${PR}/${SHA}"
-          cp -R staged/. "pr-${PR}/${SHA}/"
-          git add -A "pr-${PR}" README.md 2>/dev/null || git add -A "pr-${PR}"
-          if git diff --cached --quiet; then
-            echo "nothing to commit"
-          else
-            git commit -m "preview: PR #${PR} @ ${SHA}"
-            git push origin ci-previews
-          fi
+          for attempt in 1 2 3 4; do
+            rc=0
+            git ls-remote --exit-code --heads origin refs/heads/ci-previews >/dev/null || rc=$?
+            if [ "$rc" -eq 0 ]; then
+              if ! git fetch origin ci-previews --depth=1; then
+                if [ "$attempt" -eq 4 ]; then exit 1; fi
+                sleep $((attempt * 2))
+                continue
+              fi
+              git checkout -B ci-previews origin/ci-previews
+            elif [ "$rc" -eq 2 ]; then
+              if git show-ref --verify --quiet refs/heads/ci-previews; then
+                git checkout ci-previews
+              else
+                git checkout --orphan ci-previews
+                git rm -rf --cached . >/dev/null 2>&1 || true
+                find . -maxdepth 1 -mindepth 1 \
+                  ! -name .git ! -name staged ! -name artifacts -exec rm -rf {} +
+                printf '%s\n' \
+                  '# CI preview images' '' \
+                  'Screenshots posted by the PR preview workflow. Safe to delete;' \
+                  'they are regenerated on the next run.' > README.md
+              fi
+            else
+              if [ "$attempt" -eq 4 ]; then
+                echo "failed to query origin/ci-previews (exit $rc)" >&2
+                exit "$rc"
+              fi
+              sleep $((attempt * 2))
+              continue
+            fi
+            # Keep only the newest set per PR so this branch cannot grow forever.
+            rm -rf "pr-${PR}"
+            mkdir -p "pr-${PR}/${SHA}"
+            cp -R staged/. "pr-${PR}/${SHA}/"
+            git add -A "pr-${PR}" README.md 2>/dev/null || git add -A "pr-${PR}"
+            if git diff --cached --quiet; then
+              if [ "$rc" -eq 0 ]; then
+                echo "nothing to commit"
+                exit 0
+              fi
+            else
+              git commit -m "preview: PR #${PR} @ ${SHA}"
+            fi
+            if git push origin ci-previews; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 4 ]; then
+              echo "failed to push ci-previews after 4 attempts" >&2
+              exit 1
+            fi
+            sleep $((attempt * 2))
+          done
 
       - name: Upsert pull request comment
         if: steps.check.outputs.skip == 'false'
@@ -363,7 +397,7 @@ jobs:
         with:
           script: |
             const MARKER = '<!-- whitesur-pr-preview -->';
-            const VIEWS = {"scheme:01-window":["Browser window","Window"],"scheme:02-urlbar":["Address bar focused","Address bar"],"scheme:03-findbar":["Find bar","Find bar"],"scheme:04-dialog":["Modal dialog","Dialogs"],"scheme:05-toolbar-hover":["Toolbar buttons hovered","Toolbars"],"scheme:06-search-engine":["Search engine button","Address bar"],"scheme:07-search-menu":["Search engine menu","Address bar"],"scheme:08-app-menu":["App menu","Panels"],"scheme:09-extensions-panel":["Extensions panel","Panels"],"scheme:10-account-panel":["Account panel","Panels"],"scheme:11-settings":["Settings","Settings"],"extra:04-audio":["Tab playing audio","Tabs"],"extra:05-muted":["Tab muted","Tabs"],"extra:06-containers":["Container tabs","Tabs"],"extra:07-many-tabs":["Tab strip overflowing","Tabs"],"extra:08-private":["Private window","Window"],"extra:09-compact":["Compact density","Window"],"extra:10-sidebar-bookmarks":["Bookmarks sidebar","Sidebar"],"extra:11-sidebar-history":["History sidebar","Sidebar"],"extra:12-rtl":["Right-to-left UI","Window"],"extra:13-customize":["Customize mode","Toolbars"],"extra:14-vertical-tabs":["Vertical tabs","Tabs"],"extra:15-toolbar":["Custom toolbar","Toolbars"]};
+            const VIEWS = {"scheme:01-window":["Browser window","Window"],"scheme:02-urlbar":["Address bar focused","Address bar"],"scheme:03-findbar":["Find bar","Find bar"],"scheme:04-dialog":["Modal dialog","Dialogs"],"scheme:05-toolbar-hover":["Toolbar buttons hovered","Toolbars"],"scheme:06-search-engine":["Search engine button","Address bar"],"scheme:07-search-menu":["Search engine menu","Address bar"],"scheme:08-app-menu":["App menu","Panels"],"scheme:09-extensions-panel":["Extensions panel","Panels"],"scheme:10-account-panel":["Account panel","Panels"],"scheme:11-settings":["Settings","Settings"],"scheme:12-unfocused":["Unfocused window","Window"],"scheme:13-urlbar-results":["Address bar results","Address bar"],"scheme:14-addons":["Add-ons Manager","Settings"],"extra:04-audio":["Tab playing audio","Tabs"],"extra:05-muted":["Tab muted","Tabs"],"extra:06-containers":["Container tabs","Tabs"],"extra:07-many-tabs":["Tab strip overflowing","Tabs"],"extra:08-private":["Private window","Window"],"extra:09-compact":["Compact density","Window"],"extra:10-sidebar-bookmarks":["Bookmarks sidebar","Sidebar"],"extra:11-sidebar-history":["History sidebar","Sidebar"],"extra:12-rtl":["Right-to-left UI","Window"],"extra:13-customize":["Customize mode","Toolbars"],"extra:14-vertical-tabs":["Vertical tabs","Tabs"],"extra:15-toolbar":["Custom toolbar","Toolbars"],"extra:16-sidebar-bookmarks-dark":["Bookmarks sidebar (dark)","Sidebar"],"extra:17-sidebar-history-dark":["History sidebar (dark)","Sidebar"],"extra:18-customize-dark":["Customize mode (dark)","Toolbars"],"extra:19-vertical-tabs-dark":["Vertical tabs (dark)","Tabs"]};
             const CATEGORIES = ["Window", "Tabs", "Toolbars", "Address bar", "Find bar", "Sidebar", "Content", "Dialogs", "Panels", "Settings", "Optional stylesheets"];
             const PLATFORM = { macos: 'macOS', windows: 'Windows', linux: 'Linux' };
 

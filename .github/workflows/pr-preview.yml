@@ -3,17 +3,18 @@ name: PR preview
 # Renders the theme's browser chrome before and after a pull request so the
 # visual effect of a CSS change can be reviewed without installing anything.
 #
-# The rendering itself is done by fxcss, installed from PyPI at a pinned
-# release: https://github.com/AdamXweb/fxcss
+# The rendering itself is done by fxcss, installed at a pinned PyPI release
+# (or a pinned Git commit if generated with --toolkit-ref):
+# https://github.com/AdamXweb/fxcss
 # Pinned rather than floating so a change over there can never alter what
 # this repo's CI does without a commit here.
 #
-# This workflow checks out pull request code but deliberately has NO write
-# permissions and NO access to secrets; it only produces an artifact. The
-# companion pr-preview-publish.yml picks that artifact up and posts the comment
-# with the permissions this one is not allowed to have. Because the renderer
-# now comes from a pinned release rather than from the pull request, a pull
-# request cannot change how it behaves either.
+# This workflow checks out pull request code with read-only contents permission
+# and NO access to secrets; it only produces an artifact. The companion
+# pr-preview-publish.yml picks that artifact up and posts the comment with the
+# permissions this one is not allowed to have. Because the renderer comes from
+# a pinned release or commit rather than from the pull request, a pull request
+# cannot change how it behaves either.
 
 # Run for all repository changes: imported CSS, images and fonts can live
 # anywhere in the repository. Folder filters can miss dependency-only edits.
@@ -29,9 +30,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  FXCSS_VERSION: 0.27.0
+  FXCSS_VERSION: 0.29.0
   # What the preview captures and shows. Edit these here, or set them with
-  # `fxcss init --variants ... --views ... --min-changed-percent ... --force`.
+  # `fxcss init --variants ... --views ... --min-changed-percent ... --oldest-firefox ... --force`.
   #
   # Optional stylesheets to capture: 'all', '' for none, or names such as
   # 'compact,tabs-swapclose' ('a+b' captures two together). Named sheets must
